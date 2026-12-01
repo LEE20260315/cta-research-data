@@ -49,12 +49,18 @@ def _load_rules():
 dq = _load_rules()
 
 
-def check_directory(data_root: Path, subdir: str) -> dict:
-    """对一个契约目录执行全部规则（schema / date / 价格），返回统计与全量违规。"""
+def check_directory(data_root: Path, subdir: str, exceptions: dict | None = None) -> dict:
+    """对一个契约目录执行全部规则（schema / date / 价格），返回统计与全量违规。
+
+    exceptions（契约 v1.2）：价格例外台账 {(file,rule): {date,...}}；
+    命中台账的价格违规归入 n_excepted（不判 FAIL），其余才计入失败。
+    """
+    exceptions = exceptions or {}
     res = {
         "subdir": subdir,
         "n_files": 0,
         "n_pass_files": 0,
+        "n_excepted_problems": 0,  # 已豁免的违规条数（不计 FAIL，仍打印）
         "dir_missing": False,  # 目录不存在或没有任何 parquet 文件（契约违规，FAIL）
         "schema_fail_files": 0,
         "date_fail_files": 0,
@@ -95,13 +101,17 @@ def check_directory(data_root: Path, subdir: str) -> dict:
 
         dpr = dq.check_date_quality(rel, df["date"])
         ppr = dq.check_price_sanity(rel, df)
+        # 契约 v1.2：价格违规按例外台账行级豁免；部分命中仍算真实违规（诚实优先）
+        ppr_real, ppr_excepted = dq.split_excepted(ppr, exceptions)
+        res["n_excepted_problems"] += len(ppr_excepted)
+        res["problems"].extend(ppr_excepted)
         if dpr:
             res["date_fail_files"] += 1
             res["problems"].extend(dpr)
             failed = True
-        if ppr:
+        if ppr_real:
             res["price_fail_files"] += 1
-            res["problems"].extend(ppr)
+            res["problems"].extend(ppr_real)
             failed = True
         if not failed:
             res["n_pass_files"] += 1
@@ -123,6 +133,12 @@ def main(argv: "list[str] | None" = None) -> int:
     args = parser.parse_args(argv)
 
     data_root = Path(args.data_root).resolve() if args.data_root else dq.DATA_ROOT
+
+    # 契约 v1.2：加载价格例外台账（无台账 = 空，行为不变）
+    exceptions = dq.load_price_exceptions(data_root)
+    if exceptions:
+        print(f"[INFO] 已加载价格例外台账: {len(exceptions)} 个 (file,rule) 组合"
+              f"（reports/price_exceptions_*.csv，命中条目降级 EXCEPTED 不计 FAIL）")
 
     dirs = args.dir if args.dir else sorted(dq.CONTRACT)
     dirs = list(dict.fromkeys(dirs))  # 去重保序
@@ -159,19 +175,23 @@ def main(argv: "list[str] | None" = None) -> int:
     any_fail = False
     total_files = 0
     total_pass = 0
+    total_excepted = 0  # 已豁免违规总条数（EXCEPTED，不计 FAIL）
 
     for subdir in dirs:
-        r = check_directory(data_root, subdir)
+        r = check_directory(data_root, subdir, exceptions)
         total_files += r["n_files"]
         total_pass += r["n_pass_files"]
+        total_excepted += r["n_excepted_problems"]
         n_fail_files = r["n_files"] - r["n_pass_files"]
         dir_fail = (n_fail_files > 0) or r["dir_missing"]
         any_fail = any_fail or dir_fail
 
         emit("")
         tag = "FAIL(目录缺失/空)" if r["dir_missing"] else ("FAIL" if dir_fail else "PASS")
+        excepted_note = (f" | EXCEPTED {r['n_excepted_problems']} 条"
+                         if r["n_excepted_problems"] else "")
         emit(f"[{subdir}] 文件 {r['n_files']} | "
-             f"通过 {r['n_pass_files']} / 失败 {n_fail_files} | {tag}")
+             f"通过 {r['n_pass_files']} / 失败 {n_fail_files} | {tag}{excepted_note}")
         if r["dir_missing"]:
             for p in r["problems"]:
                 emit(f"    - [{p.rule}] {p.file}: {p.detail}")
@@ -215,11 +235,12 @@ def main(argv: "list[str] | None" = None) -> int:
     emit("")
     emit("=" * 72)
     emit(f"总体: 目录 {len(dirs)} | 文件 {total_files} | 通过 {total_pass} | "
-         f"失败 {total_files - total_pass} | WARN {len(warn_msgs)}")
+         f"失败 {total_files - total_pass} | EXCEPTED {total_excepted} 条 | "
+         f"WARN {len(warn_msgs)}")
     if any_fail:
-        emit("结论: FAIL —— 存在必须修复的违规。退出码 1。完整明细见报告文件。")
+        emit("结论: FAIL —— 存在必须修复的违规（EXCEPTED 不计入）。退出码 1。完整明细见报告文件。")
     else:
-        emit("结论: PASS" + ("（含 WARN，仅提示不阻断）" if warn_msgs else "") +
+        emit("结论: PASS" + ("（含 WARN/EXCEPTED，仅提示不阻断）" if (warn_msgs or total_excepted) else "") +
              "。退出码 0。完整明细见报告文件。")
     emit("=" * 72)
 

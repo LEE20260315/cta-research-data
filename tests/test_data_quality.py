@@ -102,7 +102,7 @@ def test_date_column_quality(subdir, data_root, selected_dirs):
 #    volume<0/NaN 使量能不可用。违反任何一条即 FAIL 并打印 行号+日期+数值。
 # ---------------------------------------------------------------------------
 @pytest.mark.parametrize("subdir", sorted(dq.CONTRACT))
-def test_price_sanity(subdir, data_root, selected_dirs):
+def test_price_sanity(subdir, data_root, selected_dirs, price_exceptions):
     _skip_if_sampled(subdir, selected_dirs)
     files = dq.list_parquet_files(data_root, subdir)
     assert files, f"[{subdir}] 契约目录不存在或没有任何 parquet 文件: {data_root / subdir}"
@@ -118,7 +118,13 @@ def test_price_sanity(subdir, data_root, selected_dirs):
                 f"{type(e).__name__}: {e}"))
             continue
         problems += dq.check_price_sanity(rel, df)
-    assert not problems, f"[{subdir}] 价格合理性违规 {len(problems)} 条:\n{_fmt(problems)}"
+    # 契约 v1.2：经独立源复核仍存在并已登记台账的价格违规 → EXCEPTED（不判 FAIL）
+    real, excepted = dq.split_excepted(problems, price_exceptions)
+    for v in excepted:
+        print(f"[EXCEPTED] [{v.rule}] {v.file}: {v.detail}")
+    if excepted:
+        print(f"[{subdir}] 价格例外（已登记台账，不判 FAIL）: {len(excepted)} 条")
+    assert not real, f"[{subdir}] 价格合理性违规 {len(real)} 条:\n{_fmt(real)}"
 
 
 # ---------------------------------------------------------------------------

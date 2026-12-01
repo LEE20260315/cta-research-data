@@ -67,7 +67,8 @@ class Violation:
     """一条可定位的违规记录。"""
     file: str    # 相对数据根目录的文件路径（目录缺失时为目录名）
     rule: str    # 规则名，如 schema.contract / date.ascending / price.close_nan
-    detail: str  # 人读描述：行号 + 日期 + 数值
+    detail: str  # 人读描述：行号 + 日期 + 数值，保证可定位
+    dates: tuple = ()  # 违规行 ISO 日期（YYYY-MM-DD）；用于对例外台账做行级匹配
 
 
 # ---------------------------------------------------------------------------
@@ -273,8 +274,12 @@ def check_price_sanity(rel_path: str, df: pd.DataFrame) -> list[Violation]:
     def add(rule: str, mask: "np.ndarray", describe: str) -> None:
         pos = np.flatnonzero(mask)
         if pos.size:
+            iso = tuple(pd.Timestamp(df["date"].iloc[p]).strftime("%Y-%m-%d")
+                        if pd.notna(df["date"].iloc[p]) else "NaT"
+                        for p in pos)
             v.append(Violation(rel_path, rule,
-                               f"{describe} 共 {pos.size} 行: " + _render_rows(sub, pos)))
+                               f"{describe} 共 {pos.size} 行: " + _render_rows(sub, pos),
+                               dates=iso))
 
     if c is not None:
         add("price.close_nan", np.isnan(c), "close 为 NaN（契约明确 FAIL）")
@@ -360,6 +365,51 @@ def check_calendar_alignment(latest_dates: dict[str, pd.DatetimeIndex]) -> list[
 
 
 # ---------------------------------------------------------------------------
+# 8.5 价格例外台账（契约 v1.2）：reports/price_exceptions_*.csv 全量合并加载
+# ---------------------------------------------------------------------------
+EXCEPTIONS_GLOB = "reports/price_exceptions_*.csv"
+
+
+def load_price_exceptions(data_root) -> dict:
+    """加载全部价格例外台账，合并为 {(file_posix, rule): set(date_iso)}。
+
+    台账由治理流程产出（经独立源复核后仍存在的违规才允许登记），
+    质量门对命中条目降级为 EXCEPTED：明细仍打印，但不计入 FAIL。
+    文件缺失 → 返回空 dict（无例外，行为与旧版一致）。
+    """
+    import csv as _csv
+    out: dict = {}
+    for path in sorted(Path(data_root).glob(EXCEPTIONS_GLOB)):
+        try:
+            with open(path, encoding="utf-8-sig", newline="") as fh:
+                for row in _csv.DictReader(fh):
+                    f = (row.get("file") or "").strip().replace("\\", "/")
+                    rule = (row.get("rule") or "").strip()
+                    d = (row.get("date") or "").strip()
+                    if f and rule and d:
+                        out.setdefault((f, rule), set()).add(d)
+        except Exception as e:  # 台账损坏不阻塞校验，但必须高声提示
+            print(f"[WARN] 例外台账读取失败 {path}: {e}")
+    return out
+
+
+def split_excepted(violations: list, exceptions: dict) -> tuple:
+    """按 (file, rule, dates) 行级匹配把违规分为 (真实, 已豁免)。
+
+    只有违规行的**全部**日期都在台账中才判 EXCEPTED；部分命中仍算真实
+    违规（诚实优先：剩余未复核的日期必须人工处理）。
+    """
+    real, excepted = [], []
+    for v in violations:
+        hit = exceptions.get((v.file.replace("\\", "/"), v.rule))
+        if hit and v.dates and set(v.dates) <= hit:
+            excepted.append(v)
+        else:
+            real.append(v)
+    return real, excepted
+
+
+# ---------------------------------------------------------------------------
 # 9. pytest fixtures
 # ---------------------------------------------------------------------------
 def selected_dirs_from_env() -> list[str]:
@@ -389,3 +439,9 @@ def data_root() -> Path:
 def selected_dirs() -> list[str]:
     """本次 pytest 运行覆盖的契约目录（受 DQ_SUBDIRS 控制）。"""
     return selected_dirs_from_env()
+
+
+@pytest.fixture(scope="session")
+def price_exceptions(data_root) -> dict:
+    """价格例外台账 {(file, rule): {date,...}}（契约 v1.2；无台账时为空）。"""
+    return load_price_exceptions(data_root)
