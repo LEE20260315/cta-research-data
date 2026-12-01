@@ -1,22 +1,21 @@
-# ===== 数据文件不入库（体积大，且属于可再生数据） =====
-*.parquet
-*.db
-*.csv
-*.log
+# ===== 公共仓库 .gitignore（数据全量入库，仅排除垃圾与内部运维件） =====
 
-# ===== 目录 =====
-logs/
+# Python
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
 
-# ===== 备份/隔离/归档目录（数据资产的快照，不进版本库） =====
+# 内部运维目录（备份/隔离/修复中间态——不入公共库）
+logs/
 _backup*/
 _QUARANTINE*/
-_fix_*/
-archive/
+_fix*/
 
-# ===== 报告文本入库（小文件，留痕有价值）=====
-# 注意：*.txt 默认不忽略；如某报告太大再单独加
-# 迁移台账（审计账目）必须入库
-!reports/*.csv
+# 历史一次性产物（公共库只留治理台账与校验报告）
+reports/history/
+
+# 公共版自身的暂存件不入库
+.gitignore.public
+README_public.md.bak
+
+#  swapped 时本文件即被 .gitignore 替换，此条仅防自引用

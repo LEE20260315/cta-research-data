@@ -1,91 +1,168 @@
-# CTA 量化数据仓库
+<div align="center"><br><br>
 
-本地 Parquet 数据仓库，服务 CTA（期货趋势）与 A 股多资产量化研究。**一切 schema 以 [docs/schema_contract.md](docs/schema_contract.md)（v1.1）为唯一权威**；目录现状登记见 [docs/data_catalog.md](docs/data_catalog.md)。
+<img src="docs/assets/banner-xicheng.png" alt="CTA 研究數據倉" width="720"/>
 
-> 数据仅在本机维护（parquet/db/csv 不入 git）；工程化基线快照备份于 `D:/My project/cta_research_archive_20261201/pre_engineering`（只读）。
+<br><br>
 
-## 目录总览（详情与逐目录结论见 [docs/data_catalog.md](docs/data_catalog.md)）
+# CTA 研究數據倉
 
-```mermaid
-graph TD
-    ROOT[cta_research] --> FUT[futures/]
-    ROOT --> EQ[equity/]
-    ROOT --> ST[stock/ 契约内·抽样]
-    ROOT --> AUX[fund/ hk/ macro/]
-    ROOT --> CAL[calendar/ + mappings/]
-    ROOT --> ENG[docs/ pipeline/ tests/ scripts/ reports/ logs/]
-    FUT --> C1[continuous 🟢 主力日线·核心]
-    FUT --> W1[weekly 🟢 主力周线]
-    FUT --> ADJ[continuous_shfe_adj 🟠 仅设计文档]
-    FUT --> B1[basis / main_contract / warehouse 🟠 未契约化]
-    FUT --> E1[daily/intraday/position_rank/fees/limit/basic ⚪ 空]
-    EQ --> D1[daily 🟢 A股日线·核心]
-    EQ --> WK[weekly 🟡 全部停更+历史负价]
-    EQ --> BC[basic / constituents 🟠] 
-    EQ --> IND[industry / leader ⚪ 空]
-    AUX --> A1[未契约化遗留 schema]
-    CAL --> C2[交易日历 + 期货↔股票/ETF 映射库]
+<sub>C T A &nbsp;·&nbsp; R E S E A R C H &nbsp;·&nbsp; D A T A</sub>
+
+<br>
+
+<sub>― 契約化，可驗證，開放使用 ―</sub>
+<sub>期貨主力連續 · A 股日週線 · 遷移臺賬全程留痕</sub>
+
+<br>
+
+![](https://img.shields.io/badge/license-MIT-141414?style=flat-square)
+![](https://img.shields.io/badge/datasets-2500%2B_parquet-141414?style=flat-square)
+![](https://img.shields.io/badge/schema_contract-v1.2-141414?style=flat-square)
+![](https://img.shields.io/badge/data_through-2026--12-141414?style=flat-square)
+
+<br>
+
+<sub><a href="#序">序</a> &nbsp;·&nbsp; <a href="#藏">藏</a> &nbsp;·&nbsp; <a href="#法">法</a> &nbsp;·&nbsp; <a href="#門">門</a> &nbsp;·&nbsp; <a href="#問">問</a></sub>
+
+<br><br>
+
+<img src="docs/assets/seal-xicheng.svg" alt="西城閒人" width="56"/>
+
+<br></div>
+
+---
+
+## 序 <a id="序"></a>
+
+凡治量化者，先治數；數不潔，則信號皆妄。
+
+本倉收 CTA 與 A 股多資產研究行情二千五百餘卷：期貨主力連續日週線、
+A 股日週線、基金港股宏觀指數、交易日曆與品種映射。全庫經三輪治理——
+schema 契約化、逐檔案驗證、雙源價格覆核——每一列之更名、每一行之修補，
+皆錄於遷移臺賬，可回溯、可復現、可整卷回退。
+
+數據經 akshare 採自公開來源（新浪財經、東方財富等），免費開放，
+僅供研究教學，不構成投資建議。
+
+<br>
+
+## 藏 <a id="藏"></a>
+
+<sub>※ 統計為治理終驗實測，非估算；最新日期隨更新推進。</sub>
+
+| 號 | 目錄 | 內容 | 卷數 | 行數 | 最新 |
+|---|---|---|---:|---:|---|
+| 〇一 | `futures/continuous` | 期貨主力連續日線（8 列契約） | 84 | 244,653 | 2026-11-30 |
+| 〇二 | `futures/weekly` | 期貨主力連續週線 | 36 | 23,392 | 2026-12-04 |
+| 〇三 | `equity/daily` | A 股日線（12 列契約，含復權因子） | 897 | 3,521,294 | 2026-12-01 |
+| 〇四 | `equity/weekly` | A 股週線 | 148 | 146,314 | 2026-12-01 |
+| 〇五 | `stock` | 驗證用抽樣股票 | 304 | 361,914 | 2026-12-01 |
+| 〇六 | `fund/daily` `hk/daily` `macro/index` | ETF/LOF、港股通、指數日線 | 41 | 177,650 | 2026-11-30 |
+| 〇七 | `calendar` `mappings` | 交易日曆（至 2030）、期貨↔股票/ETF 映射 | 2 | 10,372 | 靜態 |
+
+<sub>※ 完整逐目錄登記（含已知缺口與治理臺賬）見 <a href="docs/data_catalog.md">docs/data_catalog.md</a>。</sub>
+
+<br>
+
+## 法 <a id="法"></a>
+
+契約在先，數據在後：一切檔案必守 [docs/schema_contract.md](docs/schema_contract.md)（v1.2）。
+
+**期貨 8 列**：
+
+```
+date, open, high, low, close, volume, open_interest, settle
 ```
 
-| 分区 | 状态 | 内容 |
-|---|---|---|
-| `futures/continuous` `futures/weekly` | 🟢 契约 8 列 | 主力连续日/周线，84+36 文件，最新 2026-11-30 / 2026-12-04 |
-| `equity/daily` `equity/weekly` `stock` | 🟢/🟡 契约 12 列 | A 股日/周线 + 抽样验证集，897+148+304 文件 |
-| `futures/basis` `main_contract` `warehouse`、`equity/basic` `constituents`、`fund/daily` `hk/daily` `macro/index` | 🟠 未契约化 | 辅助数据，用前看 catalog 已知缺口 |
-| `calendar/` `mappings/` `futures_research.db` | 🟢 | 交易日历、期货↔股票/ETF 映射（sqlite）、品种参数研究库 |
-| 12 个空目录（`futures/daily` 等） | ⚪ | 见 catalog §4 空目录清单，处置待定 |
+**股票 12 列**：
 
-## 快速上手（契约列名）
+```
+date, open, high, low, close, volume, amount, turnover,
+pct_change, change, amplitude, adj_factor
+```
+
+五行即用：
 
 ```python
 import pandas as pd
 
-# 期货主力连续（契约 8 列：date,open,high,low,close,volume,open_interest,settle）
 rb = pd.read_parquet("futures/continuous/RB_main.parquet").set_index("date")
-print(rb[["close", "open_interest"]].tail())   # 注意：部分文件 settle=NA（见 catalog §6 问题1）
-
-# A 股日线（契约 12 列：date,open,high,low,close,volume,amount,turnover,pct_change,change,amplitude,adj_factor）
 py = pd.read_parquet("equity/daily/000001_daily.parquet").set_index("date")
-ret = py["pct_change"] / 100                    # 涨跌幅单位 %
+ret = py["pct_change"] / 100          # 漲跌幅單位 %
+oi = rb["open_interest"]              # 持倉量（含 2026-03 上游故障窗修復）
 ```
 
-- 文件名即 ID：`futures/continuous/RB_main.parquet`、`equity/daily/000001_daily.parquet`、`stock/sh600000.parquet`。
-- 文件内**无** symbol/code 冗余列（契约规则 3）。
-- `equity/weekly` 当前历史负价严重、整目录停更（catalog §6 问题3/6）；`stock/` 11 文件价格列为 string（修复中）——**回测取数优先 `futures/continuous` 与 `equity/daily` 最新批次文件**。
+<sub>※ 檔名即標的 ID（`RB_main.parquet`、`000001_daily.parquet`），檔內不設冗餘代碼列。</sub>
 
-## 质量门（每次数据变更后必跑）
+<br>
+
+## 門 <a id="門"></a>
+
+每次數據變更，必過質量之門：
 
 ```bash
-python pipeline/run_checks.py                              # 全部 5 个契约目录，只读，报告落 reports/
-python pipeline/run_checks.py --dir futures/continuous     # 抽查单目录（--dir 可重复）
-pytest tests/test_data_quality.py                          # 同规则的 pytest 门禁
-DQ_SUBDIRS=futures/continuous,futures/weekly pytest tests/test_data_quality.py  # 抽样
+python pipeline/run_checks.py                              # 全部契約目錄
+python pipeline/run_checks.py --dir futures/continuous     # 抽查單目錄
+pytest tests/test_data_quality.py                          # 同規則之 pytest 門禁
 ```
 
-- 退出码：0=无 FAIL（允许 WARN 日历对齐），1=存在 FAIL 必须修复，2=用法错误。
-- 当前基线（2026-12-01 21:11 报告）：1,469 文件中 1,358 PASS / 111 FAIL（价格一致性历史存量 + stock dtype 修复中），明细见 `reports/validation_20261201_211142.txt` 与 catalog §6 治理台账。
-- 规则清单与用法详见 [pipeline/README.md](pipeline/README.md)；规则实现与测试共用 `tests/conftest.py`。
+四重規則：schema 契約逐列核 · date 主鍵升序無重 · 價格合理性逐行驗 ·
+跨品種日曆對齊（WARN）。退出碼：`0` 無 FAIL｜`1` 有 FAIL 必修｜`2` 用法誤。
 
-## 更新流程现状（手动 + 校验门）
+<sub>※ 經獨立源覆核仍無法消除的歷史存量瑕疵，錄於 `reports/price_exceptions_*.csv`
+例外臺賬（帶證據），質量門標記 EXCEPTED——明細仍印，退出碼不計 FAIL。誠實優先：
+部分命中者仍判 FAIL，不許矇混過關。</sub>
 
-1. **现状**：无自动调度。更新 = 用 `scripts/`（legacy 取数脚本：`ak.futures_main_sina` / `ak.stock_zh_a_hist` 等）手动增量抓取 → 落 parquet。
-2. **硬约束**：任何写入必须符合契约列名/顺序/dtype，重命名与删除列必须登记 `reports/migration_<date>.csv` 台账；**禁止伪造数据**（缺失补 NA，冲突按契约 v1.1 规则 5a 取正值方）。
-3. **落地动作**：跑 `python pipeline/run_checks.py` 直到退出码 0；报告与迁移台账入库留痕；如涉及结构变更先修订契约文档。
-4. **停更缺口**（待补数）：equity/weekly 全部 148 文件止于 2026-03；equity/daily 98 文件止于 2026-03/04；stock 整目录止于 2026-03-13。
+治理三輪之痕跡，皆在 `reports/`：
 
-## 备份与迁移台账
+| 卷 | 內容 |
+|---|---|
+| `migration_futures_20261201.csv` | 期貨遷移臺賬：schema 統一 + 持倉量 1,731 行真值修復 + settle 回填 |
+| `migration_equity_20261201.csv` | 股票遷移臺賬：1,349 卷 12 列統一 + 停更補數 |
+| `price_exceptions_20261201.csv` | 價格例外臺賬：雙源覆核後如實登記 |
+| `validation_*.txt` | 質量門校驗報告（自動落盤） |
 
-| 资产 | 位置 | 说明 |
-|---|---|---|
-| 工程化前全量快照 | `D:/My project/cta_research_archive_20261201/pre_engineering`（仓外，只读） | 一切回滚与逐字节比对的基线 |
-| 过程备份/隔离区（仓内，不入 git） | `_backup_extend_20261201/`、`futures/_backup_20261201/`、`futures/_backup_weekly_20261201/`、`futures/_fix_cn_columns_20261201/`、`futures/_QUARANTINE_fake_2h_20261201/` | QUARANTINE 内 36 个 `*_2h.parquet` 为**已证伪造数据**，严禁使用 |
-| 期货迁移台账 | `reports/migration_futures_20261201.csv`（253 条，追加式） | 一轮 schema 统一 + 二轮 5a 修复（64 文件 1,731 行） |
-| 股票迁移台账 | `reports/migration_equity_20261201.csv`（19,815 条） | 1,349 文件契约 12 列统一；open_interest 全零删除有据 |
-| 修复报告 | `reports/schema_fix_futures_report.md`、`reports/schema_fix_equity_report.md` | 逐文件验证证据 |
-| 质量报告 | `reports/validation_*.txt`（run_checks 自动落盘） | 最新：2026-12-01 21:11 |
+<br>
 
-## 根目录职责速查
+## 問 <a id="問"></a>
 
-- `docs/` 契约 + catalog　·　`pipeline/` 质量门入口　·　`tests/` 数据质量测试（与门禁共用规则）
-- `scripts/` 一次性与 legacy 脚本　·　`reports/` 校验报告与迁移台账　·　`logs/` 旧版检查日志
-- `futures_research.db` walk_forward 研究产物（品种分位阈值/仓位因子参数，2 表，非行情）
+<details>
+<summary>數據從何而來？是否即時？</summary>
+<br>經 akshare 採自公開來源（新浪財富、東方財富等），日频收盤後手工更新，非即時行情。來源服務條款優先於本倉許可證。
+</details>
+
+<details>
+<summary>復權口徑如何？</summary>
+<br>A 股日線含 `adj_factor` 復權因子列，價格為不改寫的採集原值；期貨連續合約為主力拼接，拼接日或有跳空，回測時請自行處理換月。
+</details>
+
+<details>
+<summary>為何有「例外臺賬」而非全部修復？</summary>
+<br>1990 年代 A 股負價、期貨早期 OHLC 瑕疵等，經獨立源重拉覆核後與存量相等——屬源頭歷史缺陷，改寫即偽造。如實登記、帶證據、可追溯，勝於靜默塗改。
+</details>
+
+<details>
+<summary>持倉量為何有「真值修復」一說？</summary>
+<br>2026-03-16 前後上游數據源切換，英文列短期故障丟真值，而同源 `hold` 列完好。契約 v1.1 規則 5a：一方為零/缺失、另一方為正，取正者——1,731 行真值由此保全，修復行錄於臺賬。
+</details>
+
+<details>
+<summary>可以商用嗎？</summary>
+<br>代碼與結構依 MIT 開放；數據本身僅限研究教學，各來源條款優先。不作投資建議，盈虧自負。
+</details>
+
+<br>
+
+---
+
+<div align="center">
+
+<img src="docs/assets/seal-xicheng.svg" alt="西城閒人" width="48"/>
+
+<br>
+
+<sub>紙承墨，墨載意，意馭器</sub>
+<br><sub>西城閒人 · 識</sub>
+<br><sub>MIT © 2026 ・ LEE20260315</sub>
+
+</div>
