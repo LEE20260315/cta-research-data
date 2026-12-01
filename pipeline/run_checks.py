@@ -19,6 +19,7 @@ import importlib.util
 import platform
 import sys
 import time
+from datetime import datetime
 from pathlib import Path
 
 import pandas as pd
@@ -54,6 +55,7 @@ def check_directory(data_root: Path, subdir: str) -> dict:
         "subdir": subdir,
         "n_files": 0,
         "n_pass_files": 0,
+        "dir_missing": False,  # 目录不存在或没有任何 parquet 文件（契约违规，FAIL）
         "schema_fail_files": 0,
         "date_fail_files": 0,
         "price_fail_files": 0,
@@ -62,6 +64,7 @@ def check_directory(data_root: Path, subdir: str) -> dict:
     files = dq.list_parquet_files(data_root, subdir)
     res["n_files"] = len(files)
     if not files:
+        res["dir_missing"] = True
         res["problems"].append(dq.Violation(
             subdir + "/", "dir.missing",
             f"目录不存在或没有任何 parquet 文件: {data_root / subdir}"))
@@ -128,8 +131,12 @@ def main(argv: "list[str] | None" = None) -> int:
         print(f"[用法错误] 未登记目录: {unknown}；契约目录仅有 {sorted(dq.CONTRACT)}")
         return 2
 
-    ts = time.strftime("%Y%m%d_%H%M%S")
+    now = datetime.now()
+    ts = now.strftime("%Y%m%d_%H%M%S")
     report_path = REPORTS_DIR / f"validation_{ts}.txt"
+    if report_path.exists():
+        # 同一秒内连续运行时避免覆盖上一份报告
+        report_path = REPORTS_DIR / f"validation_{ts}_{now.strftime('%f')}.txt"
 
     report_lines: list[str] = []
 
@@ -140,7 +147,7 @@ def main(argv: "list[str] | None" = None) -> int:
 
     emit("=" * 72)
     emit("数据质量校验报告")
-    emit(f"时间: {time.strftime('%Y-%m-%d %H:%M:%S')}")
+    emit(f"时间: {now.strftime('%Y-%m-%d %H:%M:%S')}")
     emit(f"数据根目录: {data_root}")
     emit(f"校验目录: {dirs}")
     emit(f"环境: Python {platform.python_version()} | "
@@ -158,14 +165,17 @@ def main(argv: "list[str] | None" = None) -> int:
         total_files += r["n_files"]
         total_pass += r["n_pass_files"]
         n_fail_files = r["n_files"] - r["n_pass_files"]
-        dir_fail = n_fail_files > 0
+        dir_fail = (n_fail_files > 0) or r["dir_missing"]
         any_fail = any_fail or dir_fail
 
         emit("")
+        tag = "FAIL(目录缺失/空)" if r["dir_missing"] else ("FAIL" if dir_fail else "PASS")
         emit(f"[{subdir}] 文件 {r['n_files']} | "
-             f"通过 {r['n_pass_files']} / 失败 {n_fail_files} | "
-             f"{'FAIL' if dir_fail else 'PASS'}")
-        if dir_fail:
+             f"通过 {r['n_pass_files']} / 失败 {n_fail_files} | {tag}")
+        if r["dir_missing"]:
+            for p in r["problems"]:
+                emit(f"    - [{p.rule}] {p.file}: {p.detail}")
+        elif dir_fail:
             emit(f"  - schema 契约 : {r['schema_fail_files']} 个文件违规")
             emit(f"  - date 质量   : {r['date_fail_files']} 个文件违规")
             emit(f"  - 价格合理性  : {r['price_fail_files']} 个文件违规")

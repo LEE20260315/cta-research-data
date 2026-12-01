@@ -22,7 +22,9 @@ python pipeline/run_checks.py --data-root <其他数据根>    # 覆盖数据根
 ### 输出
 
 - stdout：逐目录 PASS/FAIL 统计 + 失败明细（每目录最多展开 30 条，防刷屏）
-- 完整报告落盘：`reports/validation_<YYYYmmdd_HHMMSS>.txt`（utf-8）
+- 完整报告落盘：`reports/validation_<YYYYmmdd_HHMMSS>.txt`（utf-8；同一秒内
+  连续运行时自动追加微秒后缀，避免覆盖上一份）
+- 契约目录缺失或没有任何 parquet 文件也算 FAIL（与 pytest 行为一致）
 - WARN 级结果（日历对齐差异 >3 天）只提示，不影响结论与退出码
 
 ### 退出码语义

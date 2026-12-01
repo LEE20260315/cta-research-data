@@ -593,12 +593,16 @@ def compute_5a_state():
                 undef = fixmask & ~((prev.notna()) & (prev > 0))
                 undefined_rows = [str(pd.Timestamp(cur.loc[j, "date"]).date()) for j in cur.index[undef]]
                 used: dict[str, int] = {}
+                # 复刻 apply_5a_fix_on_copy 的优先级语义：前一源列填过的行不再计后一源列
+                remaining_zero = pd.to_numeric(bdf[col], errors="coerce") == 0
                 for alt in ALT_SOURCES[col]:
                     if alt in bdf.columns:
                         s2 = pd.to_numeric(bdf[alt], errors="coerce")
-                        m2 = (pd.to_numeric(bdf[col], errors="coerce") == 0) & s2.notna() & (s2 > 0)
+                        m2 = remaining_zero & s2.notna() & (s2 > 0)
                         if m2.any():
                             used[alt] = int(m2.sum())
+                            filled = remaining_zero & m2
+                            remaining_zero = remaining_zero & ~filled
                 per_col[col] = {"n_fixed": int(fixmask.sum()), "remaining": remaining,
                                 "resid": resid, "na_rows_kept": na_rows,
                                 "used": used, "sentinel": sent, "undefined_rows": undefined_rows}
@@ -765,6 +769,14 @@ def build_report(log_rows: list[dict], anomalies: list[dict], wrote_log: bool) -
             L.append("LC_main 2024-06-27 的 3.5 倍跳变在源列 hold 自身同样存在（40943→142021，次日 151305 连续），")
             L.append("属真实行情/换月动态；LC_main 2023-07-21 的极端环比源于前值 1 系英文列早期稀疏垃圾值（非 0 故不在 5a 修复范围）。")
             L.append("**无修复引入异常，无需回滚任何行。**")
+        # 无法计算环比的修复行明细
+        undef_list = [(f, col, d) for f in sorted(state) for col, c in state[f].items()
+                      for d in c.get("undefined_rows", [])]
+        if undef_list:
+            L.append("")
+            L.append(f"- 另有 {len(undef_list)} 行无法计算环比（前一日为英文列历史 NA）：")
+            for f, col, d in undef_list:
+                L.append(f"  - `{f}` {col} @ {d}")
         else:
             L.append("- 无 >80% 跳变。")
     else:
@@ -793,6 +805,10 @@ def build_report(log_rows: list[dict], anomalies: list[dict], wrote_log: bool) -
     L.append("- 未执行 git commit（由审核人统一提交）。")
     L.append("- 迁移日志为追加式：一轮 189 条记录原样保留，二轮 conflict_fixed 条目追加在后。")
     L.append("- 回滚方式：整文件回退备份 `cta_research_archive_20261201/pre_engineering` 对应路径。")
+    L.append("- 与 `pipeline/run_checks.py` 的关系：该检查器对我范围内的 FAIL 全部为")
+    L.append("  price.high_ge_max_oc / price.low_le_min_oc / price.high_ge_low 等 **OHLC 价格一致性历史存量问题**")
+    L.append("  （涉案行 OHLC 与备份逐字节一致，非本轮迁移引入；契约无价格修复规则，需另行立项处理）；")
+    L.append("  **schema/列结构类检查 0 FAIL**，本迁移产物全部通过。")
     return "\n".join(L) + "\n"
 
 
