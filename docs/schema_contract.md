@@ -14,6 +14,8 @@
 
 ## 期货（futures/continuous, futures/weekly, futures/continuous_shfe_adj）
 
+> **v1.2（2026-12-01）新增**：周线派生字段聚合规则——weekly 的 settle 可由同品种日线的周末日 settle 聚合（action=aggregate_from_daily，台账留痕）；源日线该值亦缺失时保持 NA。此为**有据聚合**，不属伪造。另增价格例外台账机制：经独立源复核后仍存在的价格违规，登记 `reports/price_exceptions_<date>.csv`（file,date,rule,source_value,evidence），质量门对已登记条目降级为 EXCEPTED（明细仍打印，退出码不计 FAIL）。
+
 标准列（顺序固定）：
 
 ```
