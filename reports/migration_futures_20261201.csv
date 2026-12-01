@@ -252,3 +252,48 @@ futures/continuous/UR_main.parquet,open_interest,open_interest,conflict_fixed,�
 futures/continuous/V_main.parquet,open_interest,open_interest,conflict_fixed,规则5a: 修复 18 行（英文列=0 vs 源列>0，取正值方），resolved_from=hold；双方>0不等余量 0 行维持英文列
 futures/continuous/Y_main.parquet,open_interest,open_interest,conflict_fixed,规则5a: 修复 18 行（英文列=0 vs 源列>0，取正值方），resolved_from=hold；双方>0不等余量 0 行维持英文列
 futures/continuous/ZN_main.parquet,open_interest,open_interest,conflict_fixed,规则5a: 修复 18 行（英文列=0 vs 源列>0，取正值方），resolved_from=hold；双方>0不等余量 0 行维持英文列
+futures/continuous/CU_main_real.parquet,settle,settle,backfill_settle,rows=3789；source=ak.futures_main_sina(CU0)；源settle覆盖=2005-01-04~2026-12-01（正值起始=2010-06-08）；kept_na=1364（源settle为0/NA行=1364，源无该日期行=0）
+futures/continuous/IO_main.parquet,settle,settle,backfill_settle,source_unavailable（ak.futures_main_sina IO0 无返回/接口异常）；rows=0；保持NA行数=2970（不伪造）
+futures/continuous/J_main_real.parquet,settle,settle,backfill_settle,rows=3416；source=ak.futures_main_sina(J0)；源settle覆盖=2011-04-15~2026-12-01（正值起始=2011-04-15）；kept_na=202（源settle为0/NA行=202，源无该日期行=0）
+futures/continuous/M_main_real.parquet,settle,settle,backfill_settle,rows=3567；source=ak.futures_main_sina(M0)；源settle覆盖=2005-01-04~2026-12-01（正值起始=2010-06-08）；kept_na=1589（源settle为0/NA行=1589，源无该日期行=0）
+futures/continuous/RR_main.parquet,settle,settle,backfill_settle,rows=1655；source=ak.futures_main_sina(RR0)；源settle覆盖=2019-08-16~2026-12-01（正值起始=2019-08-16）；kept_na=111（源settle为0/NA行=111，源无该日期行=0）
+futures/continuous/SAH_main.parquet,settle,settle,backfill_settle,source_unavailable（ak.futures_main_sina SAH0 无返回/接口异常）；rows=0；保持NA行数=2871（不伪造）
+futures/continuous/SR_main_real.parquet,settle,settle,backfill_settle,rows=3819；source=ak.futures_main_sina(SR0)；源settle覆盖=2006-01-12~2026-12-01（正值起始=2010-06-08）；kept_na=1078（源settle为0/NA行=1078，源无该日期行=0）
+futures/continuous/SX_main.parquet,settle,settle,backfill_settle,source_unavailable（ak.futures_main_sina SX0 无返回/接口异常）；rows=0；保持NA行数=1943（不伪造）
+futures/continuous/ZC_main.parquet,settle,settle,backfill_settle,rows=1757；source=ak.futures_main_sina(ZC0)；源settle覆盖=2015-05-26~2022-12-30（正值起始=2015-05-26）；kept_na=3（源settle为0/NA行=3，源无该日期行=0）
+futures/weekly/AL_weekly.parquet,settle,settle,aggregate_from_daily,rows=38；source=futures/continuous/AL_main.parquet（W-FRI 周期内最后一个非NA日线settle，与既有weekly聚合口径一致）；kept_na=1079（对应周内日线settle亦NA/缺该周末日）
+futures/weekly/AO_weekly.parquet,settle,settle,aggregate_from_daily,rows=38；source=futures/continuous/AO_main.parquet（W-FRI 周期内最后一个非NA日线settle，与既有weekly聚合口径一致）；kept_na=140（对应周内日线settle亦NA/缺该周末日）
+futures/weekly/AP_weekly.parquet,settle,settle,aggregate_from_daily,rows=38；source=futures/continuous/AP_main.parquet（W-FRI 周期内最后一个非NA日线settle，与既有weekly聚合口径一致）；kept_na=421（对应周内日线settle亦NA/缺该周末日）
+futures/weekly/A_weekly.parquet,settle,settle,aggregate_from_daily,rows=38；source=futures/continuous/A_main.parquet（W-FRI 周期内最后一个非NA日线settle，与既有weekly聚合口径一致）；kept_na=1081（对应周内日线settle亦NA/缺该周末日）
+futures/weekly/CF_weekly.parquet,settle,settle,aggregate_from_daily,rows=38；source=futures/continuous/CF_main.parquet（W-FRI 周期内最后一个非NA日线settle，与既有weekly聚合口径一致）；kept_na=1080（对应周内日线settle亦NA/缺该周末日）
+futures/weekly/CS_weekly.parquet,settle,settle,aggregate_from_daily,rows=38；source=futures/continuous/CS_main.parquet（W-FRI 周期内最后一个非NA日线settle，与既有weekly聚合口径一致）；kept_na=574（对应周内日线settle亦NA/缺该周末日）
+futures/weekly/FG_weekly.parquet,settle,settle,aggregate_from_daily,rows=38；source=futures/continuous/FG_main.parquet（W-FRI 周期内最后一个非NA日线settle，与既有weekly聚合口径一致）；kept_na=680（对应周内日线settle亦NA/缺该周末日）
+futures/weekly/HC_weekly.parquet,settle,settle,aggregate_from_daily,rows=38；source=futures/continuous/HC_main.parquet（W-FRI 周期内最后一个非NA日线settle，与既有weekly聚合口径一致）；kept_na=614（对应周内日线settle亦NA/缺该周末日）
+futures/weekly/IF_weekly.parquet,settle,settle,aggregate_from_daily,rows=0；source=futures/continuous/IF_main.parquet（W-FRI 周期内最后一个非NA日线settle，与既有weekly聚合口径一致）；kept_na=506（对应周内日线settle亦NA/缺该周末日）
+futures/weekly/IH_weekly.parquet,settle,settle,aggregate_from_daily,rows=0；source=futures/continuous/IH_main.parquet（W-FRI 周期内最后一个非NA日线settle，与既有weekly聚合口径一致）；kept_na=506（对应周内日线settle亦NA/缺该周末日）
+futures/weekly/IO_weekly.parquet,settle,settle,aggregate_from_daily,rows=0；source=futures/continuous/IO_main.parquet（W-FRI 周期内最后一个非NA日线settle，与既有weekly聚合口径一致）；kept_na=628（源日线settle全NA）
+futures/weekly/I_weekly.parquet,settle,settle,aggregate_from_daily,rows=38；source=futures/continuous/I_main.parquet（W-FRI 周期内最后一个非NA日线settle，与既有weekly聚合口径一致）；kept_na=637（对应周内日线settle亦NA/缺该周末日）
+futures/weekly/JD_weekly.parquet,settle,settle,aggregate_from_daily,rows=38；source=futures/continuous/JD_main.parquet（W-FRI 周期内最后一个非NA日线settle，与既有weekly聚合口径一致）；kept_na=633（对应周内日线settle亦NA/缺该周末日）
+futures/weekly/JM_weekly.parquet,settle,settle,aggregate_from_daily,rows=38；source=futures/continuous/JM_main.parquet（W-FRI 周期内最后一个非NA日线settle，与既有weekly聚合口径一致）；kept_na=667（对应周内日线settle亦NA/缺该周末日）
+futures/weekly/J_weekly.parquet,settle,settle,aggregate_from_daily,rows=38；source=futures/continuous/J_main.parquet（W-FRI 周期内最后一个非NA日线settle，与既有weekly聚合口径一致）；kept_na=764（对应周内日线settle亦NA/缺该周末日）
+futures/weekly/LH_weekly.parquet,settle,settle,aggregate_from_daily,rows=38；source=futures/continuous/LH_main.parquet（W-FRI 周期内最后一个非NA日线settle，与既有weekly聚合口径一致）；kept_na=265（对应周内日线settle亦NA/缺该周末日）
+futures/weekly/LU_weekly.parquet,settle,settle,aggregate_from_daily,rows=38；source=futures/continuous/LU_main.parquet（W-FRI 周期内最后一个非NA日线settle，与既有weekly聚合口径一致）；kept_na=293（对应周内日线settle亦NA/缺该周末日）
+futures/weekly/L_weekly.parquet,settle,settle,aggregate_from_daily,rows=38；source=futures/continuous/L_main.parquet（W-FRI 周期内最后一个非NA日线settle，与既有weekly聚合口径一致）；kept_na=952（对应周内日线settle亦NA/缺该周末日）
+futures/weekly/MA_weekly.parquet,settle,settle,aggregate_from_daily,rows=38；source=futures/continuous/MA_main.parquet（W-FRI 周期内最后一个非NA日线settle，与既有weekly聚合口径一致）；kept_na=574（对应周内日线settle亦NA/缺该周末日）
+futures/weekly/NI_weekly.parquet,settle,settle,aggregate_from_daily,rows=38；source=futures/continuous/NI_main.parquet（W-FRI 周期内最后一个非NA日线settle，与既有weekly聚合口径一致）；kept_na=561（对应周内日线settle亦NA/缺该周末日）
+futures/weekly/NR_weekly.parquet,settle,settle,aggregate_from_daily,rows=38；source=futures/continuous/NR_main.parquet（W-FRI 周期内最后一个非NA日线settle，与既有weekly聚合口径一致）；kept_na=337（对应周内日线settle亦NA/缺该周末日）
+futures/weekly/PB_weekly.parquet,settle,settle,aggregate_from_daily,rows=38；source=futures/continuous/PB_main.parquet（W-FRI 周期内最后一个非NA日线settle，与既有weekly聚合口径一致）；kept_na=766（对应周内日线settle亦NA/缺该周末日）
+futures/weekly/PP_weekly.parquet,settle,settle,aggregate_from_daily,rows=38；source=futures/continuous/PP_main.parquet（W-FRI 周期内最后一个非NA日线settle，与既有weekly聚合口径一致）；kept_na=617（对应周内日线settle亦NA/缺该周末日）
+futures/weekly/RB_weekly.parquet,settle,settle,aggregate_from_daily,rows=38；source=futures/continuous/RB_main.parquet（W-FRI 周期内最后一个非NA日线settle，与既有weekly聚合口径一致）；kept_na=869（对应周内日线settle亦NA/缺该周末日）
+futures/weekly/RM_weekly.parquet,settle,settle,aggregate_from_daily,rows=38；source=futures/continuous/RM_main.parquet（W-FRI 周期内最后一个非NA日线settle，与既有weekly聚合口径一致）；kept_na=677（对应周内日线settle亦NA/缺该周末日）
+futures/weekly/RR_weekly.parquet,settle,settle,aggregate_from_daily,rows=357；source=futures/continuous/RR_main.parquet（W-FRI 周期内最后一个非NA日线settle，与既有weekly聚合口径一致）；kept_na=18（对应周内日线settle亦NA/缺该周末日）
+futures/weekly/RU_weekly.parquet,settle,settle,aggregate_from_daily,rows=38；source=futures/continuous/RU_main.parquet（W-FRI 周期内最后一个非NA日线settle，与既有weekly聚合口径一致）；kept_na=1079（对应周内日线settle亦NA/缺该周末日）
+futures/weekly/SF_weekly.parquet,settle,settle,aggregate_from_daily,rows=38；source=futures/continuous/SF_main.parquet（W-FRI 周期内最后一个非NA日线settle，与既有weekly聚合口径一致）；kept_na=592（对应周内日线settle亦NA/缺该周末日）
+futures/weekly/SM_weekly.parquet,settle,settle,aggregate_from_daily,rows=38；source=futures/continuous/SM_main.parquet（W-FRI 周期内最后一个非NA日线settle，与既有weekly聚合口径一致）；kept_na=591（对应周内日线settle亦NA/缺该周末日）
+futures/weekly/SN_weekly.parquet,settle,settle,aggregate_from_daily,rows=38；source=futures/continuous/SN_main.parquet（W-FRI 周期内最后一个非NA日线settle，与既有weekly聚合口径一致）；kept_na=562（对应周内日线settle亦NA/缺该周末日）
+futures/weekly/SP_weekly.parquet,settle,settle,aggregate_from_daily,rows=38；source=futures/continuous/SP_main.parquet（W-FRI 周期内最后一个非NA日线settle，与既有weekly聚合口径一致）；kept_na=373（对应周内日线settle亦NA/缺该周末日）
+futures/weekly/SR_weekly.parquet,settle,settle,aggregate_from_daily,rows=38；source=futures/continuous/SR_main.parquet（W-FRI 周期内最后一个非NA日线settle，与既有weekly聚合口径一致）；kept_na=1029（对应周内日线settle亦NA/缺该周末日）
+futures/weekly/SS_weekly.parquet,settle,settle,aggregate_from_daily,rows=38；source=futures/continuous/SS_main.parquet（W-FRI 周期内最后一个非NA日线settle，与既有weekly聚合口径一致）；kept_na=331（对应周内日线settle亦NA/缺该周末日）
+futures/weekly/TF_weekly.parquet,settle,settle,aggregate_from_daily,rows=0；source=futures/continuous/TF_main.parquet（W-FRI 周期内最后一个非NA日线settle，与既有weekly聚合口径一致）；kept_na=506（对应周内日线settle亦NA/缺该周末日）
+futures/weekly/TS_weekly.parquet,settle,settle,aggregate_from_daily,rows=0；source=futures/continuous/TS_main.parquet（W-FRI 周期内最后一个非NA日线settle，与既有weekly聚合口径一致）；kept_na=425（对应周内日线settle亦NA/缺该周末日）
+futures/weekly/T_weekly.parquet,settle,settle,aggregate_from_daily,rows=0；source=futures/continuous/T_main.parquet（W-FRI 周期内最后一个非NA日线settle，与既有weekly聚合口径一致）；kept_na=506（对应周内日线settle亦NA/缺该周末日）

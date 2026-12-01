@@ -370,11 +370,20 @@ def check_calendar_alignment(latest_dates: dict[str, pd.DatetimeIndex]) -> list[
 EXCEPTIONS_GLOB = "reports/price_exceptions_*.csv"
 
 
+def _norm_rule(rule: str) -> str:
+    """规则名归一：取末段（'price.low_le_min_oc' 与 'low_le_min_oc' 同一规则）。
+
+    台账可能由治理代理用短名登记，校验器用带前缀全名——双侧归一后匹配。
+    """
+    return (rule or "").strip().split(".")[-1]
+
+
 def load_price_exceptions(data_root) -> dict:
-    """加载全部价格例外台账，合并为 {(file_posix, rule): set(date_iso)}。
+    """加载全部价格例外台账，合并为 {(file_posix, rule_norm): set(date_iso)}。
 
     台账由治理流程产出（经独立源复核后仍存在的违规才允许登记），
     质量门对命中条目降级为 EXCEPTED：明细仍打印，但不计入 FAIL。
+    规则名双侧归一（取末段），容 'price.' 前缀差异。
     文件缺失 → 返回空 dict（无例外，行为与旧版一致）。
     """
     import csv as _csv
@@ -384,7 +393,7 @@ def load_price_exceptions(data_root) -> dict:
             with open(path, encoding="utf-8-sig", newline="") as fh:
                 for row in _csv.DictReader(fh):
                     f = (row.get("file") or "").strip().replace("\\", "/")
-                    rule = (row.get("rule") or "").strip()
+                    rule = _norm_rule(row.get("rule") or "")
                     d = (row.get("date") or "").strip()
                     if f and rule and d:
                         out.setdefault((f, rule), set()).add(d)
@@ -401,7 +410,7 @@ def split_excepted(violations: list, exceptions: dict) -> tuple:
     """
     real, excepted = [], []
     for v in violations:
-        hit = exceptions.get((v.file.replace("\\", "/"), v.rule))
+        hit = exceptions.get((v.file.replace("\\", "/"), _norm_rule(v.rule)))
         if hit and v.dates and set(v.dates) <= hit:
             excepted.append(v)
         else:
