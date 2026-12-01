@@ -8,7 +8,9 @@
 2. `date` 列类型：`datetime64[ns]`，升序、无重复、无缺失。
 3. 每个文件 = 一个标的/品种，文件名即 ID（如 `AG_main.parquet`、`000001_daily.parquet`）；文件内**不得**再冗余存放 symbol/code 列（历史遗留的 `symbol`、`股票代码` 列在重写时删除，迁移日志中留痕）。
 4. 重命名映射发生时，必须写入 `reports/migration_<date>.csv`（列：file, old_col, new_col, action, note）。
-5. 同语义多列并存时（如 `持仓量` 与 `open_interest`）：以英文列为准；若数值冲突（非 NA 处不一致），保留英文列并在迁移日志记录冲突样本数。
+5. 同语义多列并存时（如 `持仓量` 与 `open_interest`）：以英文列为准；若数值冲突（非 NA 处不一致），按 5a 处置并写入迁移日志。
+   - **5a（v1.1 修订）**：冲突行中若一方为 0/NA、另一方 >0，取**正值方**（同一数据快照内的同指标兜底，不属伪造数据）；双方均 >0 且不等时，保留英文列并记录冲突样本数。
+   - 修订依据：RB_main 等品种 2026-03-16~04-09 上游切换期英文列丢真值、hold 兜底（备份可证），一律取英文列会摧毁该窗口真实持仓量。
 
 ## 期货（futures/continuous, futures/weekly, futures/continuous_shfe_adj）
 
