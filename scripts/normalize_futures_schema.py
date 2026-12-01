@@ -56,10 +56,11 @@ import pandas as pd
 
 # ---------------------------------------------------------------- 常量配置
 
-# 工作根目录 = 脚本所在目录的上一级（D:/My project/cta_research）
+# 工作根目录 = 脚本所在目录的上一级（仓库根）
+# 备份根目录：可用环境变量 DQ_BACKUP_ROOT 覆盖（公开发布后其他机器无此备份则 verify-only 不可用）
 WORK_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 # 只读参考备份（校验基线 + 5a 修复数据源，禁止写入）
-BACKUP_ROOT = r"D:\My project\cta_research_archive_20261201\pre_engineering"
+BACKUP_ROOT = os.environ.get("DQ_BACKUP_ROOT", r"D:\My project\cta_research_archive_20261201\pre_engineering")
 
 MIGRATION_CSV = os.path.join(WORK_ROOT, "reports", "migration_futures_20261201.csv")
 REPORT_MD = os.path.join(WORK_ROOT, "reports", "schema_fix_futures_report.md")

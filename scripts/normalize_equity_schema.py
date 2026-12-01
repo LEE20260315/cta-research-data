@@ -51,8 +51,9 @@ import pyarrow.parquet as pq
 # ---------------------------------------------------------------------------
 # 常量与路径
 # ---------------------------------------------------------------------------
-ROOT = Path(__file__).resolve().parents[1]          # D:/My project/cta_research
-BACKUP_ROOT = Path("D:/My project/cta_research_archive_20261201/pre_engineering")
+ROOT = Path(__file__).resolve().parents[1]
+# 备份根目录：可用环境变量 DQ_BACKUP_ROOT 覆盖（公开发布后其他机器无此备份则 verify-only 不可用）
+BACKUP_ROOT = Path(os.environ.get("DQ_BACKUP_ROOT", "D:/My project/cta_research_archive_20261201/pre_engineering"))
 
 TARGET_DIRS = ["equity/daily", "equity/weekly", "stock"]
 
