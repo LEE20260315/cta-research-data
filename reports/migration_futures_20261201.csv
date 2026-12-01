@@ -1,0 +1,254 @@
+﻿file,old_col,new_col,action,note
+futures/continuous/AG_main.parquet,hold,open_interest,merge,双列逐行比对非NA 175 行，冲突 18 行；保留契约列 open_interest
+futures/continuous/AL_main.parquet,hold,open_interest,merge,双列逐行比对非NA 175 行，冲突 18 行；保留契约列 open_interest
+futures/continuous/AO_main.parquet,hold,open_interest,merge,双列逐行比对非NA 175 行，冲突 18 行；保留契约列 open_interest
+futures/continuous/AP_main.parquet,hold,open_interest,merge,双列逐行比对非NA 175 行，冲突 18 行；保留契约列 open_interest
+futures/continuous/AU_main.parquet,hold,open_interest,merge,双列逐行比对非NA 175 行，冲突 18 行；保留契约列 open_interest
+futures/continuous/A_main.parquet,hold,open_interest,merge,双列逐行比对非NA 175 行，冲突 18 行；保留契约列 open_interest
+futures/continuous/BB_main.parquet,hold,open_interest,merge,双列逐行比对非NA 51 行，冲突 6 行；保留契约列 open_interest
+futures/continuous/BC_main.parquet,hold,open_interest,merge,双列逐行比对非NA 175 行，冲突 18 行；保留契约列 open_interest
+futures/continuous/BU_main.parquet,持仓量+hold,open_interest,merge,双列逐行比对非NA 318 行，冲突 2 行；保留契约列 open_interest
+futures/continuous/BU_main.parquet,动态结算价,settle,merge,双列逐行比对非NA 159 行，冲突 0 行；保留契约列 settle
+futures/continuous/B_main.parquet,hold,open_interest,merge,双列逐行比对非NA 175 行，冲突 18 行；保留契约列 open_interest
+futures/continuous/CF_main.parquet,hold,open_interest,merge,双列逐行比对非NA 175 行，冲突 18 行；保留契约列 open_interest
+futures/continuous/CJ_main.parquet,hold,open_interest,merge,双列逐行比对非NA 175 行，冲突 18 行；保留契约列 open_interest
+futures/continuous/CS_main.parquet,hold,open_interest,merge,双列逐行比对非NA 175 行，冲突 18 行；保留契约列 open_interest
+futures/continuous/CU_main.parquet,hold,open_interest,merge,双列逐行比对非NA 175 行，冲突 18 行；保留契约列 open_interest
+futures/continuous/CU_main_real.parquet,date,date,cast,date 类型 datetime64[ms] -> datetime64[ns]
+futures/continuous/CU_main_real.parquet,,settle,na,settle=NA_added（原文件无结算价，补 NA 不伪造）
+futures/continuous/CY_main.parquet,持仓量,open_interest,rename,
+futures/continuous/CY_main.parquet,动态结算价,settle,rename,
+futures/continuous/C_main.parquet,hold,open_interest,merge,双列逐行比对非NA 175 行，冲突 18 行；保留契约列 open_interest
+futures/continuous/EB_main.parquet,hold,open_interest,merge,双列逐行比对非NA 175 行，冲突 18 行；保留契约列 open_interest
+futures/continuous/EG_main.parquet,hold,open_interest,merge,双列逐行比对非NA 175 行，冲突 18 行；保留契约列 open_interest
+futures/continuous/FB_main.parquet,hold,open_interest,merge,双列逐行比对非NA 175 行，冲突 18 行；保留契约列 open_interest
+futures/continuous/FG_main.parquet,hold,open_interest,merge,双列逐行比对非NA 175 行，冲突 18 行；保留契约列 open_interest
+futures/continuous/FU_main.parquet,hold,open_interest,merge,双列逐行比对非NA 175 行，冲突 18 行；保留契约列 open_interest
+futures/continuous/HC_main.parquet,hold,open_interest,merge,双列逐行比对非NA 175 行，冲突 18 行；保留契约列 open_interest
+futures/continuous/IC_main.parquet,hold,open_interest,merge,双列逐行比对非NA 175 行，冲突 18 行；保留契约列 open_interest
+futures/continuous/IF_main.parquet,hold,open_interest,merge,双列逐行比对非NA 175 行，冲突 18 行；保留契约列 open_interest
+futures/continuous/IH_main.parquet,hold,open_interest,merge,双列逐行比对非NA 175 行，冲突 18 行；保留契约列 open_interest
+futures/continuous/IM_main.parquet,hold,open_interest,merge,双列逐行比对非NA 175 行，冲突 18 行；保留契约列 open_interest
+futures/continuous/IO_main.parquet,date,date,cast,date 类型 object -> datetime64[ns]
+futures/continuous/IO_main.parquet,symbol,,drop,冗余代码列删除（文件名即 ID，契约规则3）
+futures/continuous/IO_main.parquet,,settle,na,settle=NA_added（原文件无结算价，补 NA 不伪造）
+futures/continuous/IO_main.parquet,,open_interest,na,open_interest=NA_added（原文件无持仓量，补 NA 不伪造）
+futures/continuous/I_main.parquet,hold,open_interest,merge,双列逐行比对非NA 175 行，冲突 18 行；保留契约列 open_interest
+futures/continuous/JD_main.parquet,hold,open_interest,merge,双列逐行比对非NA 175 行，冲突 18 行；保留契约列 open_interest
+futures/continuous/JM_main.parquet,hold,open_interest,merge,双列逐行比对非NA 175 行，冲突 18 行；保留契约列 open_interest
+futures/continuous/JR_main.parquet,持仓量,open_interest,rename,
+futures/continuous/JR_main.parquet,动态结算价,settle,rename,
+futures/continuous/J_main.parquet,hold,open_interest,merge,双列逐行比对非NA 175 行，冲突 18 行；保留契约列 open_interest
+futures/continuous/J_main_real.parquet,date,date,cast,date 类型 datetime64[ms] -> datetime64[ns]
+futures/continuous/J_main_real.parquet,,settle,na,settle=NA_added（原文件无结算价，补 NA 不伪造）
+futures/continuous/LC_main.parquet,hold,open_interest,merge,双列逐行比对非NA 814 行，冲突 657 行；保留契约列 open_interest
+futures/continuous/LH_main.parquet,hold,open_interest,merge,双列逐行比对非NA 175 行，冲突 18 行；保留契约列 open_interest
+futures/continuous/LR_main.parquet,持仓量,open_interest,rename,
+futures/continuous/LR_main.parquet,动态结算价,settle,rename,
+futures/continuous/LU_main.parquet,hold,open_interest,merge,双列逐行比对非NA 175 行，冲突 18 行；保留契约列 open_interest
+futures/continuous/L_main.parquet,hold,open_interest,merge,双列逐行比对非NA 175 行，冲突 18 行；保留契约列 open_interest
+futures/continuous/MA.parquet,hold,open_interest,rename,
+futures/continuous/MA.parquet,symbol,,drop,冗余代码列删除（文件名即 ID，契约规则3）
+futures/continuous/MA_main.parquet,hold,open_interest,merge,双列逐行比对非NA 157 行，冲突 18 行；保留契约列 open_interest
+futures/continuous/MA_main.parquet,symbol,,drop,冗余代码列删除（文件名即 ID，契约规则3）
+futures/continuous/M_main.parquet,hold,open_interest,merge,双列逐行比对非NA 175 行，冲突 18 行；保留契约列 open_interest
+futures/continuous/M_main_real.parquet,date,date,cast,date 类型 datetime64[ms] -> datetime64[ns]
+futures/continuous/M_main_real.parquet,,settle,na,settle=NA_added（原文件无结算价，补 NA 不伪造）
+futures/continuous/NI_main.parquet,hold,open_interest,merge,双列逐行比对非NA 175 行，冲突 18 行；保留契约列 open_interest
+futures/continuous/NR_main.parquet,hold,open_interest,merge,双列逐行比对非NA 175 行，冲突 18 行；保留契约列 open_interest
+futures/continuous/OI_main.parquet,持仓量+hold,open_interest,merge,双列逐行比对非NA 318 行，冲突 2 行；保留契约列 open_interest
+futures/continuous/OI_main.parquet,动态结算价,settle,merge,双列逐行比对非NA 159 行，冲突 0 行；保留契约列 settle
+futures/continuous/PB_main.parquet,hold,open_interest,merge,双列逐行比对非NA 175 行，冲突 18 行；保留契约列 open_interest
+futures/continuous/PF_main.parquet,持仓量,open_interest,rename,
+futures/continuous/PF_main.parquet,动态结算价,settle,rename,
+futures/continuous/PG_main.parquet,hold,open_interest,merge,双列逐行比对非NA 175 行，冲突 18 行；保留契约列 open_interest
+futures/continuous/PK_main.parquet,hold,open_interest,merge,双列逐行比对非NA 175 行，冲突 18 行；保留契约列 open_interest
+futures/continuous/PM_main.parquet,持仓量,open_interest,rename,
+futures/continuous/PM_main.parquet,动态结算价,settle,rename,
+futures/continuous/PP_main.parquet,hold,open_interest,merge,双列逐行比对非NA 175 行，冲突 18 行；保留契约列 open_interest
+futures/continuous/P_main.parquet,持仓量+hold,open_interest,merge,双列逐行比对非NA 318 行，冲突 2 行；保留契约列 open_interest
+futures/continuous/P_main.parquet,动态结算价,settle,merge,双列逐行比对非NA 159 行，冲突 0 行；保留契约列 settle
+futures/continuous/RB_main.parquet,hold,open_interest,merge,双列逐行比对非NA 175 行，冲突 18 行；保留契约列 open_interest
+futures/continuous/RI_main.parquet,持仓量,open_interest,rename,
+futures/continuous/RI_main.parquet,动态结算价,settle,rename,
+futures/continuous/RM.parquet,hold,open_interest,rename,
+futures/continuous/RM.parquet,symbol,,drop,冗余代码列删除（文件名即 ID，契约规则3）
+futures/continuous/RM_main.parquet,hold,open_interest,merge,双列逐行比对非NA 157 行，冲突 18 行；保留契约列 open_interest
+futures/continuous/RM_main.parquet,symbol,,drop,冗余代码列删除（文件名即 ID，契约规则3）
+futures/continuous/RR_main.parquet,,settle,na,settle=NA_added（原文件无结算价，补 NA 不伪造）
+futures/continuous/RS_main.parquet,持仓量,open_interest,rename,
+futures/continuous/RS_main.parquet,动态结算价,settle,rename,
+futures/continuous/RU_main.parquet,hold,open_interest,merge,双列逐行比对非NA 175 行，冲突 18 行；保留契约列 open_interest
+futures/continuous/SAH_main.parquet,date,date,cast,date 类型 object -> datetime64[ns]
+futures/continuous/SAH_main.parquet,symbol,,drop,冗余代码列删除（文件名即 ID，契约规则3）
+futures/continuous/SAH_main.parquet,,settle,na,settle=NA_added（原文件无结算价，补 NA 不伪造）
+futures/continuous/SAH_main.parquet,,open_interest,na,open_interest=NA_added（原文件无持仓量，补 NA 不伪造）
+futures/continuous/SA_main.parquet,hold,open_interest,merge,双列逐行比对非NA 175 行，冲突 18 行；保留契约列 open_interest
+futures/continuous/SC_main.parquet,hold,open_interest,merge,双列逐行比对非NA 175 行，冲突 18 行；保留契约列 open_interest
+futures/continuous/SF_main.parquet,hold,open_interest,merge,双列逐行比对非NA 175 行，冲突 18 行；保留契约列 open_interest
+futures/continuous/SI_main.parquet,hold,open_interest,merge,双列逐行比对非NA 175 行，冲突 18 行；保留契约列 open_interest
+futures/continuous/SM_main.parquet,hold,open_interest,merge,双列逐行比对非NA 175 行，冲突 18 行；保留契约列 open_interest
+futures/continuous/SN_main.parquet,hold,open_interest,merge,双列逐行比对非NA 175 行，冲突 18 行；保留契约列 open_interest
+futures/continuous/SP_main.parquet,hold,open_interest,merge,双列逐行比对非NA 175 行，冲突 18 行；保留契约列 open_interest
+futures/continuous/SR_main.parquet,hold,open_interest,merge,双列逐行比对非NA 175 行，冲突 18 行；保留契约列 open_interest
+futures/continuous/SR_main_real.parquet,date,date,cast,date 类型 datetime64[ms] -> datetime64[ns]
+futures/continuous/SR_main_real.parquet,,settle,na,settle=NA_added（原文件无结算价，补 NA 不伪造）
+futures/continuous/SS_main.parquet,hold,open_interest,merge,双列逐行比对非NA 175 行，冲突 18 行；保留契约列 open_interest
+futures/continuous/SX_main.parquet,date,date,cast,date 类型 object -> datetime64[ns]
+futures/continuous/SX_main.parquet,symbol,,drop,冗余代码列删除（文件名即 ID，契约规则3）
+futures/continuous/SX_main.parquet,,settle,na,settle=NA_added（原文件无结算价，补 NA 不伪造）
+futures/continuous/SX_main.parquet,,open_interest,na,open_interest=NA_added（原文件无持仓量，补 NA 不伪造）
+futures/continuous/TA.parquet,hold,open_interest,rename,
+futures/continuous/TA.parquet,symbol,,drop,冗余代码列删除（文件名即 ID，契约规则3）
+futures/continuous/TA_main.parquet,hold,open_interest,merge,双列逐行比对非NA 157 行，冲突 18 行；保留契约列 open_interest
+futures/continuous/TA_main.parquet,symbol,,drop,冗余代码列删除（文件名即 ID，契约规则3）
+futures/continuous/TF_main.parquet,hold,open_interest,merge,双列逐行比对非NA 175 行，冲突 18 行；保留契约列 open_interest
+futures/continuous/TL_main.parquet,hold,open_interest,merge,双列逐行比对非NA 175 行，冲突 18 行；保留契约列 open_interest
+futures/continuous/TS_main.parquet,hold,open_interest,merge,双列逐行比对非NA 175 行，冲突 18 行；保留契约列 open_interest
+futures/continuous/T_main.parquet,hold,open_interest,merge,双列逐行比对非NA 175 行，冲突 18 行；保留契约列 open_interest
+futures/continuous/UR_main.parquet,hold,open_interest,merge,双列逐行比对非NA 175 行，冲突 18 行；保留契约列 open_interest
+futures/continuous/V_main.parquet,hold,open_interest,merge,双列逐行比对非NA 175 行，冲突 18 行；保留契约列 open_interest
+futures/continuous/WH_main.parquet,持仓量,open_interest,rename,
+futures/continuous/WH_main.parquet,动态结算价,settle,rename,
+futures/continuous/Y_main.parquet,hold,open_interest,merge,双列逐行比对非NA 175 行，冲突 18 行；保留契约列 open_interest
+futures/continuous/ZC_main.parquet,date,date,cast,date 类型 datetime64[ms] -> datetime64[ns]
+futures/continuous/ZC_main.parquet,,settle,na,settle=NA_added（原文件无结算价，补 NA 不伪造）
+futures/continuous/ZN_main.parquet,hold,open_interest,merge,双列逐行比对非NA 175 行，冲突 18 行；保留契约列 open_interest
+futures/weekly/AL_weekly.parquet,main_contract,,drop,冗余代码列删除（文件名即 ID，契约规则3）
+futures/weekly/AL_weekly.parquet,,settle,na,settle=NA_added（原文件无结算价，补 NA 不伪造）
+futures/weekly/AO_weekly.parquet,main_contract,,drop,冗余代码列删除（文件名即 ID，契约规则3）
+futures/weekly/AO_weekly.parquet,,settle,na,settle=NA_added（原文件无结算价，补 NA 不伪造）
+futures/weekly/AP_weekly.parquet,main_contract,,drop,冗余代码列删除（文件名即 ID，契约规则3）
+futures/weekly/AP_weekly.parquet,,settle,na,settle=NA_added（原文件无结算价，补 NA 不伪造）
+futures/weekly/A_weekly.parquet,main_contract,,drop,冗余代码列删除（文件名即 ID，契约规则3）
+futures/weekly/A_weekly.parquet,,settle,na,settle=NA_added（原文件无结算价，补 NA 不伪造）
+futures/weekly/CF_weekly.parquet,main_contract,,drop,冗余代码列删除（文件名即 ID，契约规则3）
+futures/weekly/CF_weekly.parquet,,settle,na,settle=NA_added（原文件无结算价，补 NA 不伪造）
+futures/weekly/CS_weekly.parquet,main_contract,,drop,冗余代码列删除（文件名即 ID，契约规则3）
+futures/weekly/CS_weekly.parquet,,settle,na,settle=NA_added（原文件无结算价，补 NA 不伪造）
+futures/weekly/FG_weekly.parquet,main_contract,,drop,冗余代码列删除（文件名即 ID，契约规则3）
+futures/weekly/FG_weekly.parquet,,settle,na,settle=NA_added（原文件无结算价，补 NA 不伪造）
+futures/weekly/HC_weekly.parquet,main_contract,,drop,冗余代码列删除（文件名即 ID，契约规则3）
+futures/weekly/HC_weekly.parquet,,settle,na,settle=NA_added（原文件无结算价，补 NA 不伪造）
+futures/weekly/IF_weekly.parquet,main_contract,,drop,冗余代码列删除（文件名即 ID，契约规则3）
+futures/weekly/IF_weekly.parquet,,settle,na,settle=NA_added（原文件无结算价，补 NA 不伪造）
+futures/weekly/IH_weekly.parquet,main_contract,,drop,冗余代码列删除（文件名即 ID，契约规则3）
+futures/weekly/IH_weekly.parquet,,settle,na,settle=NA_added（原文件无结算价，补 NA 不伪造）
+futures/weekly/IO_weekly.parquet,date,date,cast,date 类型 object -> datetime64[ns]
+futures/weekly/IO_weekly.parquet,main_contract,,drop,冗余代码列删除（文件名即 ID，契约规则3）
+futures/weekly/IO_weekly.parquet,,settle,na,settle=NA_added（原文件无结算价，补 NA 不伪造）
+futures/weekly/IO_weekly.parquet,,open_interest,na,open_interest=NA_added（原文件无持仓量，补 NA 不伪造）
+futures/weekly/I_weekly.parquet,main_contract,,drop,冗余代码列删除（文件名即 ID，契约规则3）
+futures/weekly/I_weekly.parquet,,settle,na,settle=NA_added（原文件无结算价，补 NA 不伪造）
+futures/weekly/JD_weekly.parquet,main_contract,,drop,冗余代码列删除（文件名即 ID，契约规则3）
+futures/weekly/JD_weekly.parquet,,settle,na,settle=NA_added（原文件无结算价，补 NA 不伪造）
+futures/weekly/JM_weekly.parquet,main_contract,,drop,冗余代码列删除（文件名即 ID，契约规则3）
+futures/weekly/JM_weekly.parquet,,settle,na,settle=NA_added（原文件无结算价，补 NA 不伪造）
+futures/weekly/J_weekly.parquet,main_contract,,drop,冗余代码列删除（文件名即 ID，契约规则3）
+futures/weekly/J_weekly.parquet,,settle,na,settle=NA_added（原文件无结算价，补 NA 不伪造）
+futures/weekly/LH_weekly.parquet,main_contract,,drop,冗余代码列删除（文件名即 ID，契约规则3）
+futures/weekly/LH_weekly.parquet,,settle,na,settle=NA_added（原文件无结算价，补 NA 不伪造）
+futures/weekly/LU_weekly.parquet,main_contract,,drop,冗余代码列删除（文件名即 ID，契约规则3）
+futures/weekly/LU_weekly.parquet,,settle,na,settle=NA_added（原文件无结算价，补 NA 不伪造）
+futures/weekly/L_weekly.parquet,main_contract,,drop,冗余代码列删除（文件名即 ID，契约规则3）
+futures/weekly/L_weekly.parquet,,settle,na,settle=NA_added（原文件无结算价，补 NA 不伪造）
+futures/weekly/MA_weekly.parquet,main_contract,,drop,冗余代码列删除（文件名即 ID，契约规则3）
+futures/weekly/MA_weekly.parquet,,settle,na,settle=NA_added（原文件无结算价，补 NA 不伪造）
+futures/weekly/NI_weekly.parquet,main_contract,,drop,冗余代码列删除（文件名即 ID，契约规则3）
+futures/weekly/NI_weekly.parquet,,settle,na,settle=NA_added（原文件无结算价，补 NA 不伪造）
+futures/weekly/NR_weekly.parquet,main_contract,,drop,冗余代码列删除（文件名即 ID，契约规则3）
+futures/weekly/NR_weekly.parquet,,settle,na,settle=NA_added（原文件无结算价，补 NA 不伪造）
+futures/weekly/PB_weekly.parquet,main_contract,,drop,冗余代码列删除（文件名即 ID，契约规则3）
+futures/weekly/PB_weekly.parquet,,settle,na,settle=NA_added（原文件无结算价，补 NA 不伪造）
+futures/weekly/PP_weekly.parquet,main_contract,,drop,冗余代码列删除（文件名即 ID，契约规则3）
+futures/weekly/PP_weekly.parquet,,settle,na,settle=NA_added（原文件无结算价，补 NA 不伪造）
+futures/weekly/RB_weekly.parquet,main_contract,,drop,冗余代码列删除（文件名即 ID，契约规则3）
+futures/weekly/RB_weekly.parquet,,settle,na,settle=NA_added（原文件无结算价，补 NA 不伪造）
+futures/weekly/RM_weekly.parquet,main_contract,,drop,冗余代码列删除（文件名即 ID，契约规则3）
+futures/weekly/RM_weekly.parquet,,settle,na,settle=NA_added（原文件无结算价，补 NA 不伪造）
+futures/weekly/RR_weekly.parquet,main_contract,,drop,冗余代码列删除（文件名即 ID，契约规则3）
+futures/weekly/RR_weekly.parquet,,settle,na,settle=NA_added（原文件无结算价，补 NA 不伪造）
+futures/weekly/RU_weekly.parquet,main_contract,,drop,冗余代码列删除（文件名即 ID，契约规则3）
+futures/weekly/RU_weekly.parquet,,settle,na,settle=NA_added（原文件无结算价，补 NA 不伪造）
+futures/weekly/SF_weekly.parquet,main_contract,,drop,冗余代码列删除（文件名即 ID，契约规则3）
+futures/weekly/SF_weekly.parquet,,settle,na,settle=NA_added（原文件无结算价，补 NA 不伪造）
+futures/weekly/SM_weekly.parquet,main_contract,,drop,冗余代码列删除（文件名即 ID，契约规则3）
+futures/weekly/SM_weekly.parquet,,settle,na,settle=NA_added（原文件无结算价，补 NA 不伪造）
+futures/weekly/SN_weekly.parquet,main_contract,,drop,冗余代码列删除（文件名即 ID，契约规则3）
+futures/weekly/SN_weekly.parquet,,settle,na,settle=NA_added（原文件无结算价，补 NA 不伪造）
+futures/weekly/SP_weekly.parquet,main_contract,,drop,冗余代码列删除（文件名即 ID，契约规则3）
+futures/weekly/SP_weekly.parquet,,settle,na,settle=NA_added（原文件无结算价，补 NA 不伪造）
+futures/weekly/SR_weekly.parquet,main_contract,,drop,冗余代码列删除（文件名即 ID，契约规则3）
+futures/weekly/SR_weekly.parquet,,settle,na,settle=NA_added（原文件无结算价，补 NA 不伪造）
+futures/weekly/SS_weekly.parquet,main_contract,,drop,冗余代码列删除（文件名即 ID，契约规则3）
+futures/weekly/SS_weekly.parquet,,settle,na,settle=NA_added（原文件无结算价，补 NA 不伪造）
+futures/weekly/TF_weekly.parquet,main_contract,,drop,冗余代码列删除（文件名即 ID，契约规则3）
+futures/weekly/TF_weekly.parquet,,settle,na,settle=NA_added（原文件无结算价，补 NA 不伪造）
+futures/weekly/TS_weekly.parquet,main_contract,,drop,冗余代码列删除（文件名即 ID，契约规则3）
+futures/weekly/TS_weekly.parquet,,settle,na,settle=NA_added（原文件无结算价，补 NA 不伪造）
+futures/weekly/T_weekly.parquet,main_contract,,drop,冗余代码列删除（文件名即 ID，契约规则3）
+futures/weekly/T_weekly.parquet,,settle,na,settle=NA_added（原文件无结算价，补 NA 不伪造）
+futures/continuous/AG_main.parquet,open_interest,open_interest,conflict_fixed,规则5a: 修复 18 行（英文列=0 vs 源列>0，取正值方），resolved_from=hold；双方>0不等余量 0 行维持英文列
+futures/continuous/AL_main.parquet,open_interest,open_interest,conflict_fixed,规则5a: 修复 18 行（英文列=0 vs 源列>0，取正值方），resolved_from=hold；双方>0不等余量 0 行维持英文列
+futures/continuous/AO_main.parquet,open_interest,open_interest,conflict_fixed,规则5a: 修复 18 行（英文列=0 vs 源列>0，取正值方），resolved_from=hold；双方>0不等余量 0 行维持英文列
+futures/continuous/AP_main.parquet,open_interest,open_interest,conflict_fixed,规则5a: 修复 18 行（英文列=0 vs 源列>0，取正值方），resolved_from=hold；双方>0不等余量 0 行维持英文列
+futures/continuous/AU_main.parquet,open_interest,open_interest,conflict_fixed,规则5a: 修复 18 行（英文列=0 vs 源列>0，取正值方），resolved_from=hold；双方>0不等余量 0 行维持英文列
+futures/continuous/A_main.parquet,open_interest,open_interest,conflict_fixed,规则5a: 修复 18 行（英文列=0 vs 源列>0，取正值方），resolved_from=hold；双方>0不等余量 0 行维持英文列
+futures/continuous/BB_main.parquet,open_interest,open_interest,conflict_fixed,规则5a: 修复 6 行（英文列=0 vs 源列>0，取正值方），resolved_from=hold；双方>0不等余量 0 行维持英文列
+futures/continuous/BC_main.parquet,open_interest,open_interest,conflict_fixed,规则5a: 修复 18 行（英文列=0 vs 源列>0，取正值方），resolved_from=hold；双方>0不等余量 0 行维持英文列
+futures/continuous/BU_main.parquet,open_interest,open_interest,conflict_fixed,规则5a: 修复 2 行（英文列=0 vs 源列>0，取正值方），resolved_from=持仓量；双方>0不等余量 0 行维持英文列
+futures/continuous/B_main.parquet,open_interest,open_interest,conflict_fixed,规则5a: 修复 18 行（英文列=0 vs 源列>0，取正值方），resolved_from=hold；双方>0不等余量 0 行维持英文列
+futures/continuous/CF_main.parquet,open_interest,open_interest,conflict_fixed,规则5a: 修复 18 行（英文列=0 vs 源列>0，取正值方），resolved_from=hold；双方>0不等余量 0 行维持英文列
+futures/continuous/CJ_main.parquet,open_interest,open_interest,conflict_fixed,规则5a: 修复 18 行（英文列=0 vs 源列>0，取正值方），resolved_from=hold；双方>0不等余量 0 行维持英文列
+futures/continuous/CS_main.parquet,open_interest,open_interest,conflict_fixed,规则5a: 修复 18 行（英文列=0 vs 源列>0，取正值方），resolved_from=hold；双方>0不等余量 0 行维持英文列
+futures/continuous/CU_main.parquet,open_interest,open_interest,conflict_fixed,规则5a: 修复 18 行（英文列=0 vs 源列>0，取正值方），resolved_from=hold；双方>0不等余量 0 行维持英文列
+futures/continuous/C_main.parquet,open_interest,open_interest,conflict_fixed,规则5a: 修复 18 行（英文列=0 vs 源列>0，取正值方），resolved_from=hold；双方>0不等余量 0 行维持英文列
+futures/continuous/EB_main.parquet,open_interest,open_interest,conflict_fixed,规则5a: 修复 18 行（英文列=0 vs 源列>0，取正值方），resolved_from=hold；双方>0不等余量 0 行维持英文列
+futures/continuous/EG_main.parquet,open_interest,open_interest,conflict_fixed,规则5a: 修复 18 行（英文列=0 vs 源列>0，取正值方），resolved_from=hold；双方>0不等余量 0 行维持英文列
+futures/continuous/FB_main.parquet,open_interest,open_interest,conflict_fixed,规则5a: 修复 18 行（英文列=0 vs 源列>0，取正值方），resolved_from=hold；双方>0不等余量 0 行维持英文列
+futures/continuous/FG_main.parquet,open_interest,open_interest,conflict_fixed,规则5a: 修复 18 行（英文列=0 vs 源列>0，取正值方），resolved_from=hold；双方>0不等余量 0 行维持英文列
+futures/continuous/FU_main.parquet,open_interest,open_interest,conflict_fixed,规则5a: 修复 18 行（英文列=0 vs 源列>0，取正值方），resolved_from=hold；双方>0不等余量 0 行维持英文列
+futures/continuous/HC_main.parquet,open_interest,open_interest,conflict_fixed,规则5a: 修复 18 行（英文列=0 vs 源列>0，取正值方），resolved_from=hold；双方>0不等余量 0 行维持英文列
+futures/continuous/IC_main.parquet,open_interest,open_interest,conflict_fixed,规则5a: 修复 18 行（英文列=0 vs 源列>0，取正值方），resolved_from=hold；双方>0不等余量 0 行维持英文列
+futures/continuous/IF_main.parquet,open_interest,open_interest,conflict_fixed,规则5a: 修复 18 行（英文列=0 vs 源列>0，取正值方），resolved_from=hold；双方>0不等余量 0 行维持英文列
+futures/continuous/IH_main.parquet,open_interest,open_interest,conflict_fixed,规则5a: 修复 18 行（英文列=0 vs 源列>0，取正值方），resolved_from=hold；双方>0不等余量 0 行维持英文列
+futures/continuous/IM_main.parquet,open_interest,open_interest,conflict_fixed,规则5a: 修复 18 行（英文列=0 vs 源列>0，取正值方），resolved_from=hold；双方>0不等余量 0 行维持英文列
+futures/continuous/I_main.parquet,open_interest,open_interest,conflict_fixed,规则5a: 修复 18 行（英文列=0 vs 源列>0，取正值方），resolved_from=hold；双方>0不等余量 0 行维持英文列
+futures/continuous/JD_main.parquet,open_interest,open_interest,conflict_fixed,规则5a: 修复 18 行（英文列=0 vs 源列>0，取正值方），resolved_from=hold；双方>0不等余量 0 行维持英文列
+futures/continuous/JM_main.parquet,open_interest,open_interest,conflict_fixed,规则5a: 修复 18 行（英文列=0 vs 源列>0，取正值方），resolved_from=hold；双方>0不等余量 0 行维持英文列
+futures/continuous/J_main.parquet,open_interest,open_interest,conflict_fixed,规则5a: 修复 18 行（英文列=0 vs 源列>0，取正值方），resolved_from=hold；双方>0不等余量 0 行维持英文列
+futures/continuous/LC_main.parquet,open_interest,open_interest,conflict_fixed,规则5a: 修复 657 行（英文列=0 vs 源列>0，取正值方），resolved_from=hold；双方>0不等余量 0 行维持英文列
+futures/continuous/LH_main.parquet,open_interest,open_interest,conflict_fixed,规则5a: 修复 18 行（英文列=0 vs 源列>0，取正值方），resolved_from=hold；双方>0不等余量 0 行维持英文列
+futures/continuous/LU_main.parquet,open_interest,open_interest,conflict_fixed,规则5a: 修复 18 行（英文列=0 vs 源列>0，取正值方），resolved_from=hold；双方>0不等余量 0 行维持英文列
+futures/continuous/L_main.parquet,open_interest,open_interest,conflict_fixed,规则5a: 修复 18 行（英文列=0 vs 源列>0，取正值方），resolved_from=hold；双方>0不等余量 0 行维持英文列
+futures/continuous/MA_main.parquet,open_interest,open_interest,conflict_fixed,规则5a: 修复 18 行（英文列=0 vs 源列>0，取正值方），resolved_from=hold；双方>0不等余量 0 行维持英文列
+futures/continuous/M_main.parquet,open_interest,open_interest,conflict_fixed,规则5a: 修复 18 行（英文列=0 vs 源列>0，取正值方），resolved_from=hold；双方>0不等余量 0 行维持英文列
+futures/continuous/NI_main.parquet,open_interest,open_interest,conflict_fixed,规则5a: 修复 18 行（英文列=0 vs 源列>0，取正值方），resolved_from=hold；双方>0不等余量 0 行维持英文列
+futures/continuous/NR_main.parquet,open_interest,open_interest,conflict_fixed,规则5a: 修复 18 行（英文列=0 vs 源列>0，取正值方），resolved_from=hold；双方>0不等余量 0 行维持英文列
+futures/continuous/OI_main.parquet,open_interest,open_interest,conflict_fixed,规则5a: 修复 2 行（英文列=0 vs 源列>0，取正值方），resolved_from=持仓量；双方>0不等余量 0 行维持英文列
+futures/continuous/PB_main.parquet,open_interest,open_interest,conflict_fixed,规则5a: 修复 18 行（英文列=0 vs 源列>0，取正值方），resolved_from=hold；双方>0不等余量 0 行维持英文列
+futures/continuous/PG_main.parquet,open_interest,open_interest,conflict_fixed,规则5a: 修复 18 行（英文列=0 vs 源列>0，取正值方），resolved_from=hold；双方>0不等余量 0 行维持英文列
+futures/continuous/PK_main.parquet,open_interest,open_interest,conflict_fixed,规则5a: 修复 18 行（英文列=0 vs 源列>0，取正值方），resolved_from=hold；双方>0不等余量 0 行维持英文列
+futures/continuous/PP_main.parquet,open_interest,open_interest,conflict_fixed,规则5a: 修复 18 行（英文列=0 vs 源列>0，取正值方），resolved_from=hold；双方>0不等余量 0 行维持英文列
+futures/continuous/P_main.parquet,open_interest,open_interest,conflict_fixed,规则5a: 修复 2 行（英文列=0 vs 源列>0，取正值方），resolved_from=持仓量；双方>0不等余量 0 行维持英文列
+futures/continuous/RB_main.parquet,open_interest,open_interest,conflict_fixed,规则5a: 修复 18 行（英文列=0 vs 源列>0，取正值方），resolved_from=hold；双方>0不等余量 0 行维持英文列
+futures/continuous/RM_main.parquet,open_interest,open_interest,conflict_fixed,规则5a: 修复 18 行（英文列=0 vs 源列>0，取正值方），resolved_from=hold；双方>0不等余量 0 行维持英文列
+futures/continuous/RU_main.parquet,open_interest,open_interest,conflict_fixed,规则5a: 修复 18 行（英文列=0 vs 源列>0，取正值方），resolved_from=hold；双方>0不等余量 0 行维持英文列
+futures/continuous/SA_main.parquet,open_interest,open_interest,conflict_fixed,规则5a: 修复 18 行（英文列=0 vs 源列>0，取正值方），resolved_from=hold；双方>0不等余量 0 行维持英文列
+futures/continuous/SC_main.parquet,open_interest,open_interest,conflict_fixed,规则5a: 修复 18 行（英文列=0 vs 源列>0，取正值方），resolved_from=hold；双方>0不等余量 0 行维持英文列
+futures/continuous/SF_main.parquet,open_interest,open_interest,conflict_fixed,规则5a: 修复 18 行（英文列=0 vs 源列>0，取正值方），resolved_from=hold；双方>0不等余量 0 行维持英文列
+futures/continuous/SI_main.parquet,open_interest,open_interest,conflict_fixed,规则5a: 修复 18 行（英文列=0 vs 源列>0，取正值方），resolved_from=hold；双方>0不等余量 0 行维持英文列
+futures/continuous/SM_main.parquet,open_interest,open_interest,conflict_fixed,规则5a: 修复 18 行（英文列=0 vs 源列>0，取正值方），resolved_from=hold；双方>0不等余量 0 行维持英文列
+futures/continuous/SN_main.parquet,open_interest,open_interest,conflict_fixed,规则5a: 修复 18 行（英文列=0 vs 源列>0，取正值方），resolved_from=hold；双方>0不等余量 0 行维持英文列
+futures/continuous/SP_main.parquet,open_interest,open_interest,conflict_fixed,规则5a: 修复 18 行（英文列=0 vs 源列>0，取正值方），resolved_from=hold；双方>0不等余量 0 行维持英文列
+futures/continuous/SR_main.parquet,open_interest,open_interest,conflict_fixed,规则5a: 修复 18 行（英文列=0 vs 源列>0，取正值方），resolved_from=hold；双方>0不等余量 0 行维持英文列
+futures/continuous/SS_main.parquet,open_interest,open_interest,conflict_fixed,规则5a: 修复 18 行（英文列=0 vs 源列>0，取正值方），resolved_from=hold；双方>0不等余量 0 行维持英文列
+futures/continuous/TA_main.parquet,open_interest,open_interest,conflict_fixed,规则5a: 修复 18 行（英文列=0 vs 源列>0，取正值方），resolved_from=hold；双方>0不等余量 0 行维持英文列
+futures/continuous/TF_main.parquet,open_interest,open_interest,conflict_fixed,规则5a: 修复 18 行（英文列=0 vs 源列>0，取正值方），resolved_from=hold；双方>0不等余量 0 行维持英文列
+futures/continuous/TL_main.parquet,open_interest,open_interest,conflict_fixed,规则5a: 修复 18 行（英文列=0 vs 源列>0，取正值方），resolved_from=hold；双方>0不等余量 0 行维持英文列
+futures/continuous/TS_main.parquet,open_interest,open_interest,conflict_fixed,规则5a: 修复 18 行（英文列=0 vs 源列>0，取正值方），resolved_from=hold；双方>0不等余量 0 行维持英文列
+futures/continuous/T_main.parquet,open_interest,open_interest,conflict_fixed,规则5a: 修复 18 行（英文列=0 vs 源列>0，取正值方），resolved_from=hold；双方>0不等余量 0 行维持英文列
+futures/continuous/UR_main.parquet,open_interest,open_interest,conflict_fixed,规则5a: 修复 18 行（英文列=0 vs 源列>0，取正值方），resolved_from=hold；双方>0不等余量 0 行维持英文列
+futures/continuous/V_main.parquet,open_interest,open_interest,conflict_fixed,规则5a: 修复 18 行（英文列=0 vs 源列>0，取正值方），resolved_from=hold；双方>0不等余量 0 行维持英文列
+futures/continuous/Y_main.parquet,open_interest,open_interest,conflict_fixed,规则5a: 修复 18 行（英文列=0 vs 源列>0，取正值方），resolved_from=hold；双方>0不等余量 0 行维持英文列
+futures/continuous/ZN_main.parquet,open_interest,open_interest,conflict_fixed,规则5a: 修复 18 行（英文列=0 vs 源列>0，取正值方），resolved_from=hold；双方>0不等余量 0 行维持英文列

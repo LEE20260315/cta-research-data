@@ -1,0 +1,75 @@
+========================================================================
+数据质量校验报告
+时间: 2026-12-01 21:09:25
+数据根目录: D:\My project\cta_research
+校验目录: ['stock']
+环境: Python 3.14.2 | pandas 2.3.3 | pyarrow 23.0.1
+规则: schema 契约(列序硬编码) / date 质量 / 价格合理性 / 跨品种日历对齐(WARN)
+注意: 本工具对 parquet 只读，绝不写库。
+========================================================================
+
+[stock] 文件 304 | 通过 293 / 失败 11 | FAIL
+  - schema 契约 : 0 个文件违规
+  - date 质量   : 0 个文件违规
+  - 价格合理性  : 11 个文件违规
+  失败明细（共 55 条；stdout 最多展开 30 条，完整明细见报告文件）:
+    - [price.open.dtype] stock/sh600060.parquet: open 列 dtype=object 非数值，无法进行价格检查
+    - [price.high.dtype] stock/sh600060.parquet: high 列 dtype=object 非数值，无法进行价格检查
+    - [price.low.dtype] stock/sh600060.parquet: low 列 dtype=object 非数值，无法进行价格检查
+    - [price.close.dtype] stock/sh600060.parquet: close 列 dtype=object 非数值，无法进行价格检查
+    - [price.volume.dtype] stock/sh600060.parquet: volume 列 dtype=object 非数值，无法进行价格检查
+    - [price.open.dtype] stock/sh600587.parquet: open 列 dtype=object 非数值，无法进行价格检查
+    - [price.high.dtype] stock/sh600587.parquet: high 列 dtype=object 非数值，无法进行价格检查
+    - [price.low.dtype] stock/sh600587.parquet: low 列 dtype=object 非数值，无法进行价格检查
+    - [price.close.dtype] stock/sh600587.parquet: close 列 dtype=object 非数值，无法进行价格检查
+    - [price.volume.dtype] stock/sh600587.parquet: volume 列 dtype=object 非数值，无法进行价格检查
+    - [price.open.dtype] stock/sh600664.parquet: open 列 dtype=object 非数值，无法进行价格检查
+    - [price.high.dtype] stock/sh600664.parquet: high 列 dtype=object 非数值，无法进行价格检查
+    - [price.low.dtype] stock/sh600664.parquet: low 列 dtype=object 非数值，无法进行价格检查
+    - [price.close.dtype] stock/sh600664.parquet: close 列 dtype=object 非数值，无法进行价格检查
+    - [price.volume.dtype] stock/sh600664.parquet: volume 列 dtype=object 非数值，无法进行价格检查
+    - [price.open.dtype] stock/sh600703.parquet: open 列 dtype=object 非数值，无法进行价格检查
+    - [price.high.dtype] stock/sh600703.parquet: high 列 dtype=object 非数值，无法进行价格检查
+    - [price.low.dtype] stock/sh600703.parquet: low 列 dtype=object 非数值，无法进行价格检查
+    - [price.close.dtype] stock/sh600703.parquet: close 列 dtype=object 非数值，无法进行价格检查
+    - [price.volume.dtype] stock/sh600703.parquet: volume 列 dtype=object 非数值，无法进行价格检查
+    - [price.open.dtype] stock/sh600745.parquet: open 列 dtype=object 非数值，无法进行价格检查
+    - [price.high.dtype] stock/sh600745.parquet: high 列 dtype=object 非数值，无法进行价格检查
+    - [price.low.dtype] stock/sh600745.parquet: low 列 dtype=object 非数值，无法进行价格检查
+    - [price.close.dtype] stock/sh600745.parquet: close 列 dtype=object 非数值，无法进行价格检查
+    - [price.volume.dtype] stock/sh600745.parquet: volume 列 dtype=object 非数值，无法进行价格检查
+    - [price.open.dtype] stock/sz000100.parquet: open 列 dtype=object 非数值，无法进行价格检查
+    - [price.high.dtype] stock/sz000100.parquet: high 列 dtype=object 非数值，无法进行价格检查
+    - [price.low.dtype] stock/sz000100.parquet: low 列 dtype=object 非数值，无法进行价格检查
+    - [price.close.dtype] stock/sz000100.parquet: close 列 dtype=object 非数值，无法进行价格检查
+    - [price.volume.dtype] stock/sz000100.parquet: volume 列 dtype=object 非数值，无法进行价格检查
+    - [price.open.dtype] stock/sz000403.parquet: open 列 dtype=object 非数值，无法进行价格检查
+    - [price.high.dtype] stock/sz000403.parquet: high 列 dtype=object 非数值，无法进行价格检查
+    - [price.low.dtype] stock/sz000403.parquet: low 列 dtype=object 非数值，无法进行价格检查
+    - [price.close.dtype] stock/sz000403.parquet: close 列 dtype=object 非数值，无法进行价格检查
+    - [price.volume.dtype] stock/sz000403.parquet: volume 列 dtype=object 非数值，无法进行价格检查
+    - [price.open.dtype] stock/sz000417.parquet: open 列 dtype=object 非数值，无法进行价格检查
+    - [price.high.dtype] stock/sz000417.parquet: high 列 dtype=object 非数值，无法进行价格检查
+    - [price.low.dtype] stock/sz000417.parquet: low 列 dtype=object 非数值，无法进行价格检查
+    - [price.close.dtype] stock/sz000417.parquet: close 列 dtype=object 非数值，无法进行价格检查
+    - [price.volume.dtype] stock/sz000417.parquet: volume 列 dtype=object 非数值，无法进行价格检查
+    - [price.open.dtype] stock/sz000513.parquet: open 列 dtype=object 非数值，无法进行价格检查
+    - [price.high.dtype] stock/sz000513.parquet: high 列 dtype=object 非数值，无法进行价格检查
+    - [price.low.dtype] stock/sz000513.parquet: low 列 dtype=object 非数值，无法进行价格检查
+    - [price.close.dtype] stock/sz000513.parquet: close 列 dtype=object 非数值，无法进行价格检查
+    - [price.volume.dtype] stock/sz000513.parquet: volume 列 dtype=object 非数值，无法进行价格检查
+    - [price.open.dtype] stock/sz002230.parquet: open 列 dtype=object 非数值，无法进行价格检查
+    - [price.high.dtype] stock/sz002230.parquet: high 列 dtype=object 非数值，无法进行价格检查
+    - [price.low.dtype] stock/sz002230.parquet: low 列 dtype=object 非数值，无法进行价格检查
+    - [price.close.dtype] stock/sz002230.parquet: close 列 dtype=object 非数值，无法进行价格检查
+    - [price.volume.dtype] stock/sz002230.parquet: volume 列 dtype=object 非数值，无法进行价格检查
+    - [price.open.dtype] stock/sz002410.parquet: open 列 dtype=object 非数值，无法进行价格检查
+    - [price.high.dtype] stock/sz002410.parquet: high 列 dtype=object 非数值，无法进行价格检查
+    - [price.low.dtype] stock/sz002410.parquet: low 列 dtype=object 非数值，无法进行价格检查
+    - [price.close.dtype] stock/sz002410.parquet: close 列 dtype=object 非数值，无法进行价格检查
+    - [price.volume.dtype] stock/sz002410.parquet: volume 列 dtype=object 非数值，无法进行价格检查
+
+========================================================================
+总体: 目录 1 | 文件 304 | 通过 293 | 失败 11 | WARN 0
+结论: FAIL —— 存在必须修复的违规。退出码 1。完整明细见报告文件。
+========================================================================
