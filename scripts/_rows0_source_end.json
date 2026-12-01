@@ -1,0 +1,98 @@
+{
+ "stock/sh600837.parquet": {
+  "old_max": "2025-02-05",
+  "source_end": "2025-02-05"
+ },
+ "stock/sz300038.parquet": {
+  "old_max": "2022-06-29",
+  "source_end": "2022-06-29"
+ },
+ "stock/sz300064.parquet": {
+  "old_max": "2022-06-24",
+  "source_end": "2022-06-24"
+ },
+ "stock/sz300089.parquet": {
+  "old_max": "2023-07-12",
+  "source_end": "2023-07-12"
+ },
+ "stock/sz300090.parquet": {
+  "old_max": "2021-06-27",
+  "source_end": "2021-06-27"
+ },
+ "stock/sz300104.parquet": {
+  "old_max": "2021-06-27",
+  "source_end": "2021-06-27"
+ },
+ "stock/sz300108.parquet": {
+  "old_max": "2025-04-23",
+  "source_end": "2025-04-23"
+ },
+ "stock/sz300114.parquet": {
+  "old_max": "2025-02-14",
+  "source_end": "2025-02-14"
+ },
+ "stock/sz300116.parquet": {
+  "old_max": "2024-05-16",
+  "source_end": "2024-05-16"
+ },
+ "stock/sz300117.parquet": {
+  "old_max": "2025-03-31",
+  "source_end": "2025-03-31"
+ },
+ "stock/sz300156.parquet": {
+  "old_max": "2021-06-27",
+  "source_end": "2021-06-27"
+ },
+ "stock/sz300178.parquet": {
+  "old_max": "2022-06-21",
+  "source_end": "2022-06-21"
+ },
+ "stock/sz300186.parquet": {
+  "old_max": "2015-10-16",
+  "source_end": "2015-10-16"
+ },
+ "stock/sz300202.parquet": {
+  "old_max": "2022-07-01",
+  "source_end": "2022-07-01"
+ },
+ "stock/sz300208.parquet": {
+  "old_max": "2025-07-18",
+  "source_end": "2025-07-18"
+ },
+ "stock/sz300216.parquet": {
+  "old_max": "2021-06-27",
+  "source_end": "2021-06-27"
+ },
+ "equity/weekly/600083_weekly.parquet": {
+  "old_max": "2025-01-16",
+  "source_end": "ERR max() iterable argument is empty"
+ },
+ "equity/weekly/600175_weekly.parquet": {
+  "old_max": "2020-08-07",
+  "source_end": "2020-08-07"
+ },
+ "equity/weekly/600260_weekly.parquet": {
+  "old_max": "2023-02-02",
+  "source_end": "2023-02-02"
+ },
+ "equity/weekly/000012_weekly.parquet": {
+  "old_max": "2026-12-01",
+  "source_end": "2026-12-01"
+ },
+ "equity/weekly/000014_weekly.parquet": {
+  "old_max": "2026-12-01",
+  "source_end": "2026-12-01"
+ },
+ "equity/weekly/000961_weekly.parquet": {
+  "old_max": "2024-05-08",
+  "source_end": "2024-05-08"
+ },
+ "equity/weekly/300312_weekly.parquet": {
+  "old_max": "2022-07-01",
+  "source_end": "2022-07-01"
+ },
+ "equity/weekly/300367_weekly.parquet": {
+  "old_max": "2022-06-29",
+  "source_end": "2022-06-29"
+ }
+}

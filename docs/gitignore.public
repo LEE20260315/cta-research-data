@@ -1,0 +1,21 @@
+# ===== 公共仓库 .gitignore（数据全量入库，仅排除垃圾与内部运维件） =====
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# 内部运维目录（备份/隔离/修复中间态——不入公共库）
+logs/
+_backup*/
+_QUARANTINE*/
+_fix*/
+
+# 历史一次性产物（公共库只留治理台账与校验报告）
+reports/history/
+
+# 公共版自身的暂存件不入库
+.gitignore.public
+README_public.md.bak
+
+#  swapped 时本文件即被 .gitignore 替换，此条仅防自引用
