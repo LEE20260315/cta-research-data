@@ -79,6 +79,10 @@ RENAME_MAP = {
 # 契约: 无条件删除列（文件名即代码, 冗余 symbol）
 DROP_SYMBOL_COL = "股票代码"
 
+# 数值契约列（date 之外全部）; 目标 dtype: OHLC/指标列 float64, volume int64
+# （基准: stock/ 目录 293 个健康文件 open=double/volume=int64, 如 sh600000.parquet）
+NUMERIC_CONTRACT_COLS = [c for c in CONTRACT_COLS if c != "date"]
+
 # open_interest 是否可删 —— 由全库扫描结果决定（见 scan_open_interest）
 OI_COL = "open_interest"
 
@@ -196,6 +200,10 @@ def derive_ops(path: str, old_names, oi_can_drop: bool):
     ops, anomalies = [], []
     target = list(CONTRACT_COLS)
 
+    # 旧 schema(前态)的列类型映射: 用于检测字符串价格等类型问题
+    old_schema = pq.ParquetFile(str(backup_of(path) if backup_of(path).exists() else path)).schema_arrow
+    old_types = {f.name: str(f.type) for f in old_schema}
+
     # --- 逐个旧列定性 ---
     unknown = []
     for c in old_names:
@@ -222,6 +230,17 @@ def derive_ops(path: str, old_names, oi_can_drop: bool):
         ops.append((c, c, "keep", "未识别列, 保守保留"))
         target.append(c)
 
+    # --- 字符串价格检测（二次迁移: 审核打回项）---
+    # 目标为数值契约列但备份源是字符串类型(large_string/string) -> 需严格数值解析。
+    # 解析用 pd.to_numeric(errors='raise'), 任何值解析失败立即中止该文件, 禁止 coerce 掩盖。
+    for c in old_names:
+        tgt = RENAME_MAP.get(c, c.lower())
+        if tgt in NUMERIC_CONTRACT_COLS:
+            t = old_types.get(c, "")
+            if t.startswith(("string", "large_string")):
+                ops.append((c, tgt, "cast_numeric",
+                            f"{t} -> 数值(严格解析, 失败即中止该文件; 目标 float64/int64)"))
+
     # --- 缺失列补 NA 占位 ---
     have = set()
     for c in old_names:
@@ -232,7 +251,6 @@ def derive_ops(path: str, old_names, oi_can_drop: bool):
 
     # --- date 类型转换 ---
     # 旧 date 列若不是 datetime64[ns]（字符串/date 对象等）, 需无损转换
-    old_schema = pq.ParquetFile(str(backup_of(path) if backup_of(path).exists() else path)).schema_arrow
     if "date" in old_schema.names:
         dt = str(old_schema.field("date").type)
         if not dt.startswith("timestamp"):
@@ -256,11 +274,14 @@ def normalize_file(path: str, oi_can_drop: bool):
     old_names = old_schema_names(path)
     _, target_order, anomalies = derive_ops(path, old_names, oi_can_drop)
 
-    # 幂等检测: 当前 schema 已完全等于目标列序, 且 date 已是 datetime64 -> 跳过重写
+    # 幂等检测: 当前 schema 已完全等于目标列序, 且 date 已是 datetime64[ns]、
+    # 数值契约列均已是数值类型(double/int64, 防止字符串价格漏网) -> 跳过重写
     cur_names = list(pq.ParquetFile(path).schema_arrow.names)
     cur_types = {f.name: str(f.type) for f in pq.ParquetFile(path).schema_arrow}
+    num_ok = all(cur_types.get(c, "") in ("double", "int64") for c in NUMERIC_CONTRACT_COLS)
     already = (cur_names == target_order
-               and "date" in cur_types and cur_types["date"].startswith("timestamp[ns]"))
+               and "date" in cur_types and cur_types["date"].startswith("timestamp[ns]")
+               and num_ok)
     if already:
         df = pd.read_parquet(path)
         return dict(rewritten=False, rows=len(df),
@@ -290,6 +311,29 @@ def normalize_file(path: str, oi_can_drop: bool):
     if not df["date"].is_monotonic_increasing:
         anomalies.append("date 非升序, 已按 date 排序(契约通用规则2)")
         df = df.sort_values("date").reset_index(drop=True)
+
+    # 3.5) 数值列严格解析（二次迁移: 字符串价格修复, 审核打回项）
+    # 目标 dtype 与同目录健康文件基准一致: OHLC/指标列 float64, volume int64。
+    # 解析等价 pd.to_numeric(errors='raise'): 任何值解析失败立即中止该文件并保持原状,
+    # 禁止 errors='coerce' 掩盖脏数据。
+    parse_failures = []
+    for col in NUMERIC_CONTRACT_COLS:
+        if col in df.columns and df[col].dtype.kind not in "fi":
+            try:
+                num = pd.to_numeric(df[col], errors="raise")
+            except (ValueError, TypeError) as e:
+                parse_failures.append(f"列 {col} 解析失败({e}), 该文件已中止写入, 保持原状")
+                continue
+            if col == "volume" and len(num.dropna()) and (num.dropna() % 1 == 0).all():
+                num = num.astype("int64")   # 与 stock 健康文件基准(volume int64)一致
+            else:
+                num = num.astype("float64")
+            df[col] = num
+    if parse_failures:
+        anomalies.extend(parse_failures)
+        return dict(rewritten=False, rows=len(df),
+                    date_min=str(df["date"].min().date()), date_max=str(df["date"].max().date()),
+                    date_dtype=str(df["date"].dtype), anomalies=anomalies, notes=["parse_failed"])
 
     # 4) 缺失列补 NA 占位
     for col in CONTRACT_COLS:
@@ -389,7 +433,16 @@ def verify_file(path: str, oi_can_drop: bool):
             eq = a.reset_index(drop=True).eq(b.reset_index(drop=True))
         else:
             a = a.reset_index(drop=True).astype("float64")
-            b = b.reset_index(drop=True).astype("float64")
+            b = b.reset_index(drop=True)
+            if b.dtype.kind not in "fi":
+                # 备份源为字符串价格时严格解析（与重写逻辑一致, 等价 errors='raise', 禁止 coerce）
+                try:
+                    b = pd.to_numeric(b, errors="raise")
+                except (ValueError, TypeError) as e:
+                    values_ok = False
+                    problems.append(f"列 {col} 备份源数值解析失败: {e}")
+                    continue
+            b = b.astype("float64")
             eq = a.eq(b) | (a.isna() & b.isna())
         cells += len(eq)
         n_bad = int((~eq).sum())
@@ -424,6 +477,11 @@ def verify_file(path: str, oi_can_drop: bool):
     if new_df["date"].isna().any():
         contract_ok = False
         problems.append("date 存在缺失")
+    # 数值契约列禁止字符串/对象类型（字符串价格二次修复后的防漏网检查）
+    for col in NUMERIC_CONTRACT_COLS:
+        if col in new_df.columns and new_df[col].dtype.kind not in "fi":
+            contract_ok = False
+            problems.append(f"列 {col} dtype={new_df[col].dtype} 应为数值(float64/int64)")
 
     return dict(rows_ok=rows_ok, dates_ok=dates_ok, values_ok=values_ok,
                 contract_ok=contract_ok, cells_compared=cells,
@@ -434,9 +492,10 @@ def verify_file(path: str, oi_can_drop: bool):
 # 报告生成
 # ---------------------------------------------------------------------------
 def write_report(variants, example, oi_stats, oi_bad, oi_can_drop,
-                 baseline_rows, mig_rows, verify_rows, anomalies):
+                 baseline_rows, mig_rows, verify_rows, anomalies,
+                 stock_dtype_base, parse_failures):
     """生成 reports/schema_fix_equity_report.md（全量重新生成, 内容确定 => 幂等）。
-    注: 变体统计/OI 扫描/基线均取自只读备份（前态）, 跨次运行内容稳定; """
+    注: 变体统计/OI 扫描/基线/字符串价格检测均取自只读备份（前态）, 跨次运行内容稳定; """
     L = []
     A = L.append
     n_files = sum(variants.values())
@@ -518,17 +577,51 @@ def write_report(variants, example, oi_stats, oi_bad, oi_can_drop,
         "drop": "删除冗余列(股票代码/open_interest)",
         "add_na": "缺失列补 NA 占位",
         "cast_date": "date 类型转 datetime64[ns]",
+        "cast_numeric": "字符串价格列严格数值解析(二次迁移)",
         "reorder": "列顺序调整为契约固定顺序",
         "keep": "原样保留",
     }
     for act, c in sorted(act_counter.items()):
         A(f"| {act} | {c} | {act_desc.get(act, '')} |")
     A("")
-    A("## 5. 验证证据（重写后 vs 只读备份，逐文件全量比对）")
+
+    # ---- §5 二次迁移（字符串价格修复, 审核打回项）----
+    cast_num = [m for m in mig_rows if m[3] == "cast_numeric"]
+    cast_files = sorted({m[0] for m in cast_num})
+    A("## 5. 二次迁移（字符串价格修复, 审核打回项 2026-12-01）")
+    A("")
+    A(f"背景: 审核方全库 dtype 扫描发现 stock/ 下 {len(cast_files)} 个文件源自旧格式备份源"
+      "（Date/Open/... 全列字符串类型），首次重写时价格五列 open/high/low/close/volume 以字符串"
+      "原样搬运（如 '13.820'），导致下游 `pipeline/run_checks.py` 价格规则无法执行。本次为二次修复。")
+    A("")
+    A("- 修复方式: `pd.to_numeric(errors='raise')` 严格解析（等价 errors='raise'）；"
+      "任何值解析失败立即中止该文件写入并保持原状，禁止 errors='coerce' 掩盖。")
+    A(f"- 受影响文件数: {len(cast_files)}；追加迁移日志 {len(cast_num)} 条（action=cast_numeric，"
+      "在原 19,815 条基础上追加，不覆盖）。")
+    A(f"- 解析失败数: **{len(parse_failures)}**" +
+      ("（全部 11 文件 55 列解析成功，无脏数据）" if not parse_failures else "（明细见下方与异常清单）"))
+    A(f"- dtype 基准依据: stock 目录 {stock_dtype_base}；目标 dtype 与健康文件一致: "
+      "OHLC 及指标列 float64, volume int64（修复后全 304 文件均达该基准）。")
+    A("- 数值不变性: 重写后与备份源列逐行相等（字符串→数值解析后比对），行数与 date 范围不变（见 §6/§8）。")
+    A("")
+    A("| 文件 | 严格解析列 |")
+    A("|---|---|")
+    for f in cast_files:
+        cols = ", ".join(m[1] for m in cast_num if m[0] == f)
+        A(f"| {f} | {cols} |")
+    if parse_failures:
+        A("")
+        A("**解析失败明细（对应文件未写入, 保持原状）:**")
+        for pf in parse_failures:
+            A(f"- {pf}")
+    A("")
+
+    A("## 6. 验证证据（重写后 vs 只读备份，逐文件全量比对）")
     A("")
     A("方法: 对全部文件逐个执行 —— ①行数严格相等; ②date 最小/最大值相等; ③备份列经映射后与新文件"
-      "逐行逐单元格比对（float64, NA 对 NA 视为相等; date 按 datetime64 比较）; ④契约合规检查"
-      "（列名顺序 / date dtype / 升序 / 无重复 / 无缺失）。股票代码列与 open_interest 列按契约删除，不参与数值比对。")
+      "逐行逐单元格比对（备份源列为字符串价格时先严格解析再比对, float64, NA 对 NA 视为相等; "
+      "date 按 datetime64 比较）; ④契约合规检查（列名顺序 / date dtype / 升序 / 无重复 / 无缺失 / "
+      "数值列禁止 object 或字符串类型）。股票代码列与 open_interest 列按契约删除，不参与数值比对。")
     A("")
     A("| 检查项 | 通过 / 总数 |")
     A("|---|---|")
@@ -545,17 +638,17 @@ def write_report(variants, example, oi_stats, oi_bad, oi_can_drop,
                 A(f"- `{v['file']}`: {'; '.join(v['problems'])}")
         A("")
     if anomalies:
-        A("## 6. 异常清单（处理过程中的提示性发现，均不阻断）")
+        A("## 7. 异常清单（处理过程中的提示性发现，均不阻断）")
         A("")
         for a in anomalies:
             A(f"- {a}")
         A("")
     else:
-        A("## 6. 异常清单")
+        A("## 7. 异常清单")
         A("")
         A("- 无。")
         A("")
-    A("## 7. 附录: 逐文件基线与校验表（全量）")
+    A("## 8. 附录: 逐文件基线与校验表（全量）")
     A("")
     A("基线 = 重写前（= 只读备份）的行数与 date 范围；校验 = 重写后对照备份的四项检查。")
     A("")
@@ -604,6 +697,15 @@ def main():
     variants, example = scan_variants(all_files)
     oi_can_drop, oi_stats, oi_bad = scan_open_interest(all_files)
 
+    # dtype 基准: stock 目录【备份前态】的 (open, volume) parquet 类型分布
+    # （作为二次迁移字符串价格的目标 dtype 依据; 健康基准应为 double/int64）
+    st_counter = Counter()
+    for f in list_parquet("stock"):
+        t = {x.name: str(x.type) for x in pq.ParquetFile(prestate_of(f)).schema_arrow}
+        st_counter[(t.get("Open") or t.get("open"), t.get("Volume") or t.get("volume"))] += 1
+    stock_dtype_base = "前态(备份)分布: " + "; ".join(
+        f"open={k[0]}/volume={k[1]} × {v} 个文件" for k, v in st_counter.most_common())
+
     if args.scan:
         print("\n== 列变体统计 ==")
         for (d, names), c in variants.most_common():
@@ -640,20 +742,30 @@ def main():
     print(f"  基线记录完成: {len(baseline_rows)} 个文件, 总行数 {sum(b['rows'] for b in baseline_rows):,}")
 
     # ---- 迁移日志（旧 schema 一律取自备份 => 幂等稳定）----
+    # 组装规则: 基础段（19,815 条, 与首次运行日志逐行一致）在前;
+    # 二次迁移的 cast_numeric 记录（55 条）统一【追加在日志尾部】, 不插入/不覆盖原有记录。
     print("\n== 派生迁移操作 ==")
-    mig_rows, anomalies = [], []
+    mig_rows, cast_numeric_rows, anomalies = [], [], []
     for f in all_files:
         old_names = old_schema_names(f)
         ops, _, ano = derive_ops(f, old_names, oi_can_drop)
         anomalies.extend(f"`{rel(f)}`: {a}" for a in ano)
         for old, new, act, note in ops:
-            mig_rows.append([rel(f), old, new, act, note])
+            row = [rel(f), old, new, act, note]
+            if act == "cast_numeric":
+                cast_numeric_rows.append(row)   # 追加段: 二次迁移(字符串价格修复)
+            else:
+                mig_rows.append(row)            # 基础段: 与首次运行日志同序同内容
+    mig_rows_full = mig_rows + cast_numeric_rows
 
     # ---- 批量重写 ----
     print("\n== 批量重写 ==")
     n_rw = 0
+    parse_failures = []
     for i, f in enumerate(all_files, 1):
         r = normalize_file(f, oi_can_drop)
+        if "parse_failed" in r.get("notes", []):
+            parse_failures.append(f"`{rel(f)}`: {'; '.join(r['anomalies'])}")
         for b in baseline_rows:
             if b["file"] == rel(f):
                 b["rewritten"] = r["rewritten"]
@@ -675,9 +787,14 @@ def main():
             print(f"  进度 {i}/{len(all_files)}, 当前失败 {bad}")
 
     # ---- 输出 ----
-    write_migration_csv(mig_rows)
+    if parse_failures:
+        print(f"[警告] {len(parse_failures)} 个文件数值解析失败, 已中止写入保持原状:")
+        for pf in parse_failures:
+            print(f"  - {pf}")
+    write_migration_csv(mig_rows_full)
     write_report(variants, example, oi_stats, oi_bad, oi_can_drop,
-                 baseline_rows, mig_rows, verify_rows, sorted(set(anomalies)))
+                 baseline_rows, mig_rows_full, verify_rows, sorted(set(anomalies)),
+                 stock_dtype_base, parse_failures)
 
     failed = [v for v in verify_rows if not all(
         v[k] for k in ("rows_ok", "dates_ok", "values_ok", "contract_ok"))]

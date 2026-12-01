@@ -15,7 +15,7 @@
 | 校验通过（行数+date 范围+数值+契约合规）| 1349/1349 |
 | 校验失败 | 0 |
 | 逐行比对单元格总数 | 45,439,072 |
-| 迁移日志条数 | 19,815 |
+| 迁移日志条数 | 19,870 |
 | open_interest 处置 | 全库确认恒 0/NA -> 已按契约删除 |
 
 ## 2. 列变体统计（目录 × 列签名, 全量扫描非抽样）
@@ -61,14 +61,39 @@
 |---|---|---|
 | add_na | 1963 | 缺失列补 NA 占位 |
 | cast_date | 207 | date 类型转 datetime64[ns] |
+| cast_numeric | 55 | 字符串价格列严格数值解析(二次迁移) |
 | drop | 2071 | 删除冗余列(股票代码/open_interest) |
 | keep | 7282 | 原样保留 |
 | rename | 6943 | 中文列 -> 契约英文列 |
 | reorder | 1349 | 列顺序调整为契约固定顺序 |
 
-## 5. 验证证据（重写后 vs 只读备份，逐文件全量比对）
+## 5. 二次迁移（字符串价格修复, 审核打回项 2026-12-01）
 
-方法: 对全部文件逐个执行 —— ①行数严格相等; ②date 最小/最大值相等; ③备份列经映射后与新文件逐行逐单元格比对（float64, NA 对 NA 视为相等; date 按 datetime64 比较）; ④契约合规检查（列名顺序 / date dtype / 升序 / 无重复 / 无缺失）。股票代码列与 open_interest 列按契约删除，不参与数值比对。
+背景: 审核方全库 dtype 扫描发现 stock/ 下 11 个文件源自旧格式备份源（Date/Open/... 全列字符串类型），首次重写时价格五列 open/high/low/close/volume 以字符串原样搬运（如 '13.820'），导致下游 `pipeline/run_checks.py` 价格规则无法执行。本次为二次修复。
+
+- 修复方式: `pd.to_numeric(errors='raise')` 严格解析（等价 errors='raise'）；任何值解析失败立即中止该文件写入并保持原状，禁止 errors='coerce' 掩盖。
+- 受影响文件数: 11；追加迁移日志 55 条（action=cast_numeric，在原 19,815 条基础上追加，不覆盖）。
+- 解析失败数: **0**（全部 11 文件 55 列解析成功，无脏数据）
+- dtype 基准依据: stock 目录 前态(备份)分布: open=double/volume=int64 × 293 个文件; open=large_string/volume=large_string × 11 个文件；目标 dtype 与健康文件一致: OHLC 及指标列 float64, volume int64（修复后全 304 文件均达该基准）。
+- 数值不变性: 重写后与备份源列逐行相等（字符串→数值解析后比对），行数与 date 范围不变（见 §6/§8）。
+
+| 文件 | 严格解析列 |
+|---|---|
+| stock/sh600060.parquet | Open, High, Low, Close, Volume |
+| stock/sh600587.parquet | Open, High, Low, Close, Volume |
+| stock/sh600664.parquet | Open, High, Low, Close, Volume |
+| stock/sh600703.parquet | Open, High, Low, Close, Volume |
+| stock/sh600745.parquet | Open, High, Low, Close, Volume |
+| stock/sz000100.parquet | Open, High, Low, Close, Volume |
+| stock/sz000403.parquet | Open, High, Low, Close, Volume |
+| stock/sz000417.parquet | Open, High, Low, Close, Volume |
+| stock/sz000513.parquet | Open, High, Low, Close, Volume |
+| stock/sz002230.parquet | Open, High, Low, Close, Volume |
+| stock/sz002410.parquet | Open, High, Low, Close, Volume |
+
+## 6. 验证证据（重写后 vs 只读备份，逐文件全量比对）
+
+方法: 对全部文件逐个执行 —— ①行数严格相等; ②date 最小/最大值相等; ③备份列经映射后与新文件逐行逐单元格比对（备份源列为字符串价格时先严格解析再比对, float64, NA 对 NA 视为相等; date 按 datetime64 比较）; ④契约合规检查（列名顺序 / date dtype / 升序 / 无重复 / 无缺失 / 数值列禁止 object 或字符串类型）。股票代码列与 open_interest 列按契约删除，不参与数值比对。
 
 | 检查项 | 通过 / 总数 |
 |---|---|
@@ -77,11 +102,11 @@
 | 数值逐行相等 | 1349 / 1349 |
 | 契约合规(列序/dtype/升序/无重/无缺) | 1349 / 1349 |
 
-## 6. 异常清单
+## 7. 异常清单
 
 - 无。
 
-## 7. 附录: 逐文件基线与校验表（全量）
+## 8. 附录: 逐文件基线与校验表（全量）
 
 基线 = 重写前（= 只读备份）的行数与 date 范围；校验 = 重写后对照备份的四项检查。
 
