@@ -1,0 +1,132 @@
+================================================================================
+量化交易策略优化实施报告
+================================================================================
+报告生成时间: 2026-03-27 16:48:43
+
+【1.1 波动率动态阈值调整】
+实施时间: 2026-03-27 16:48:43
+  total_symbols: 41
+  classification_summary:
+    {
+  "极高": 10,
+  "高": 9,
+  "中低": 8,
+  "中等": 7,
+  "中高": 7
+}
+  threshold_range:
+    {
+  "min": 0.53,
+  "max": 0.6
+}
+
+【1.2 品种特异性止损优化】
+实施时间: 2026-03-27 16:48:43
+  total_symbols: 41
+  stoploss_distribution:
+    {
+  "宽松": 16,
+  "正常": 15,
+  "严格": 10
+}
+  high_volatility_symbols:
+    [
+  "NI",
+  "SN",
+  "SC",
+  "LU",
+  "EC"
+]
+
+【1.3 季节性因子整合】
+实施时间: 2026-03-27 16:48:43
+  symbols_with_factors: 41
+  total_factor_records: 492
+  sample_factors:
+    [
+  {
+    "symbol": "CU",
+    "month": 1,
+    "factor": 1.05,
+    "note": "年初上涨概率95%"
+  },
+  {
+    "symbol": "CU",
+    "month": 2,
+    "factor": 0.98,
+    "note": "春节后回调"
+  },
+  {
+    "symbol": "CU",
+    "month": 3,
+    "factor": 1.02,
+    "note": "旺季开始"
+  },
+  {
+    "symbol": "CU",
+    "month": 4,
+    "factor": 1.03,
+    "note": "金三银四延续"
+  },
+  {
+    "symbol": "CU",
+    "month": 5,
+    "factor": 1.0,
+    "note": "高位震荡"
+  }
+]
+
+【1.4 风险控制体系强化】
+实施时间: 2026-03-27 16:48:43
+  max_drawdown_limit: 0.2
+  warning_levels:
+    {
+  "green": 0.1,
+  "yellow": 0.15,
+  "red": 0.2
+}
+  features:
+    [
+  "实时监控",
+  "自动平仓触发",
+  "预警等级"
+]
+
+【1.5 资金管理规则实施】
+实施时间: 2026-03-27 16:48:43
+  total_capital: 10000000
+  max_position_per_symbol: 0.3
+  max_position_value: 3000000.0
+  features:
+    [
+  "实时监控",
+  "自动调整",
+  "动态映射"
+]
+
+【1.6 投资组合优化】
+实施时间: 2026-03-27 16:48:43
+  correlation_matrix_shape: (41, 41)
+  low_correlation_pairs: 820
+  diversified_portfolio_size: 10
+  diversified_portfolio:
+    [
+  "CU",
+  "C",
+  "EB",
+  "SP",
+  "BB",
+  "WR",
+  "NR",
+  "A",
+  "AL",
+  "PB"
+]
+  features:
+    [
+  "相关性矩阵",
+  "低相关组合",
+  "实时监控"
+]
+
+================================================================================
