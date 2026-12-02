@@ -974,4 +974,4 @@
 - 未执行 git commit。
 - settle 回填不改动行数与任何其他列；源 settle 为 0/NA 或源无该日期时保持 NA，不伪造。
 - 存量披露（非本轮任务范围，未动数据）：① 64 个 continuous 部分覆盖文件的 settle 仅覆盖 2026-03-16 起上游切换窗口（历史行 NA）；② CFFEX 七品种 IC/IF/IH/IM/TF/TL/TS/T 各 175 行 settle=0（非有效结算价，本应视为缺失）；③ JR/LC/LR/MA/PM/RI/RM/RS/TA/WH 等另有零星 settle=0 行。若后续立项清洗，应按本轮同原则从源重拉并仅回填有效值。
-- 回滚方式：整文件回退备份 `D:/My project/cta_research_archive_20261201/pre_engineering`；台账与例外文件只追加，回滚数据时保留台账可追溯。
+- 回滚方式：整文件回退备份 `D:/My project/cta_research/_backup_extend_20261201/pre_engineering_archive_20261201`；台账与例外文件只追加，回滚数据时保留台账可追溯。

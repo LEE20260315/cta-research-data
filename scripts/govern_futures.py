@@ -675,7 +675,7 @@ def write_report(stats, ledger, exc_new, remaining_viol, verify_issues, dry):
              "IC/IF/IH/IM/TF/TL/TS/T 各 175 行 settle=0（非有效结算价，本应视为缺失）；"
              "③ JR/LC/LR/MA/PM/RI/RM/RS/TA/WH 等另有零星 settle=0 行。"
              "若后续立项清洗，应按本轮同原则从源重拉并仅回填有效值。")
-    L.append("- 回滚方式：整文件回退备份 `D:/My project/cta_research_archive_20261201/pre_engineering`；"
+    L.append("- 回滚方式：整文件回退备份 `D:/My project/cta_research/_backup_extend_20261201/pre_engineering_archive_20261201`；"
              "台账与例外文件只追加，回滚数据时保留台账可追溯。")
     L.append("")
     if not dry:

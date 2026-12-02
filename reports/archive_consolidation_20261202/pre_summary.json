@@ -1,0 +1,20 @@
+{
+  "created_at": "2026-12-02T23:54:47+0800",
+  "algorithm": "SHA256",
+  "main": {
+    "root": "D:\\My project\\cta_research",
+    "file_count": 2636,
+    "bytes": 436879899,
+    "exclusions": [
+      ".git/**",
+      "**/.pytest_cache/**",
+      "reports/archive_consolidation_20261202/**"
+    ]
+  },
+  "archive": {
+    "root": "D:\\My project\\cta_research_archive_20261201\\pre_engineering",
+    "file_count": 2580,
+    "bytes": 425730828
+  },
+  "elapsed_seconds": 75.504
+}
