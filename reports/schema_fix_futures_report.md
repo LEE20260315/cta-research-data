@@ -297,7 +297,7 @@ LC_main 2024-06-27 的 3.5 倍跳变在源列 hold 自身同样存在（40943→
 - 未触碰 equity/、stock/、根目录文件、备份目录、futures/ 下其他子目录。
 - 未执行 git commit（由审核人统一提交）。
 - 迁移日志为追加式：一轮 189 条记录原样保留，二轮 conflict_fixed 条目追加在后。
-- 回滚方式：整文件回退备份 `cta_research_archive_20261201/pre_engineering` 对应路径。
+- 回滚方式：整文件回退备份 `cta_research/_backup_extend_20261201/pre_engineering_archive_20261201` 对应路径。
 - 与 `pipeline/run_checks.py` 的关系：该检查器对我范围内的 FAIL 全部为
   price.high_ge_max_oc / price.low_le_min_oc / price.high_ge_low 等 **OHLC 价格一致性历史存量问题**
   （涉案行 OHLC 与备份逐字节一致，非本轮迁移引入；契约无价格修复规则，需另行立项处理）；

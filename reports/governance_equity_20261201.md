@@ -2,7 +2,7 @@
 
 > 执行：数据治理子代理 C1（接任者，2026-12-01 深夜会话）
 > 依据：`docs/schema_contract.md` v1.2（唯一权威）· 任务书 3 项未完成事项
-> 基线：`D:/My project/cta_research_archive_20261201/pre_engineering`（只读，工程化前 schema）
+> 基线：`D:/My project/cta_research/_backup_extend_20261201/pre_engineering_archive_20261201`（只读，工程化前 schema）
 > 终验脚本：`scripts/final_verify_equity.py`（结论 **ALL PASS**，2026-12-01 实测）
 
 ---

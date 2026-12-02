@@ -25,7 +25,7 @@
     注：英文列历史 NA（列未覆盖期）不属冲突行，维持 NA，本脚本不回填。
 
 安全机制：
-  * 重写前以备份 D:/My project/cta_research_archive_20261201/pre_engineering
+  * 重写前以备份 D:/My project/cta_research/_backup_extend_20261201/pre_engineering_archive_20261201
     逐文件校验基线（行数、date 最小/最大值）。
   * 重写后复核：行数严格相等、date 范围相等、各列按规则 5a 期望值逐行相等。
     任一校验失败 -> 该文件回滚（不落盘），记入异常清单。
@@ -60,7 +60,7 @@ import pandas as pd
 # 备份根目录：可用环境变量 DQ_BACKUP_ROOT 覆盖（公开发布后其他机器无此备份则 verify-only 不可用）
 WORK_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 # 只读参考备份（校验基线 + 5a 修复数据源，禁止写入）
-BACKUP_ROOT = os.environ.get("DQ_BACKUP_ROOT", r"D:\My project\cta_research_archive_20261201\pre_engineering")
+BACKUP_ROOT = os.environ.get("DQ_BACKUP_ROOT", r"D:\My project\cta_research\_backup_extend_20261201\pre_engineering_archive_20261201")
 
 MIGRATION_CSV = os.path.join(WORK_ROOT, "reports", "migration_futures_20261201.csv")
 REPORT_MD = os.path.join(WORK_ROOT, "reports", "schema_fix_futures_report.md")
@@ -805,7 +805,7 @@ def build_report(log_rows: list[dict], anomalies: list[dict], wrote_log: bool) -
     L.append("- 未触碰 equity/、stock/、根目录文件、备份目录、futures/ 下其他子目录。")
     L.append("- 未执行 git commit（由审核人统一提交）。")
     L.append("- 迁移日志为追加式：一轮 189 条记录原样保留，二轮 conflict_fixed 条目追加在后。")
-    L.append("- 回滚方式：整文件回退备份 `cta_research_archive_20261201/pre_engineering` 对应路径。")
+    L.append("- 回滚方式：整文件回退备份 `cta_research/_backup_extend_20261201/pre_engineering_archive_20261201` 对应路径。")
     L.append("- 与 `pipeline/run_checks.py` 的关系：该检查器对我范围内的 FAIL 全部为")
     L.append("  price.high_ge_max_oc / price.low_le_min_oc / price.high_ge_low 等 **OHLC 价格一致性历史存量问题**")
     L.append("  （涉案行 OHLC 与备份逐字节一致，非本轮迁移引入；契约无价格修复规则，需另行立项处理）；")

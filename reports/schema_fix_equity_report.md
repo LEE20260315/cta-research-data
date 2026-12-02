@@ -4,7 +4,7 @@
 - 契约: `docs/schema_contract.md` v1.0（唯一权威）
 - 范围: `equity/daily/*.parquet` + `equity/weekly/*.parquet` + `stock/*.parquet`
 - 迁移日志: `reports/migration_equity_20261201.csv`
-- 对照基线: 只读备份 `D:\My project\cta_research_archive_20261201\pre_engineering`（已抽样验证与重写前现库逐字节一致）
+- 对照基线: 只读备份 `D:\My project\cta_research\_backup_extend_20261201\pre_engineering_archive_20261201`（已抽样验证与重写前现库逐字节一致）
 
 ## 1. 结论摘要
 

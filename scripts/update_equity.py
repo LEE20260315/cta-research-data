@@ -45,7 +45,7 @@ CONTRACT_COLS = ["date", "open", "high", "low", "close", "volume", "amount",
                  "turnover", "pct_change", "change", "amplitude", "adj_factor"]
 LEDGER = os.path.join(ROOT, "reports", "migration_equity_20261201.csv")
 CALENDAR = os.path.join(ROOT, "calendar", "trade_calendar_backup.parquet")
-BASELINE_ROOT = r"D:/My project/cta_research_archive_20261201/pre_engineering"
+BASELINE_ROOT = r"D:/My project/cta_research/_backup_extend_20261201/pre_engineering_archive_20261201"
 
 failures = []  # (file, stage, error)
 
