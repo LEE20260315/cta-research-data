@@ -2,7 +2,7 @@
 
 本地 Parquet 数据仓库，服务 CTA（期货趋势）与 A 股多资产量化研究。**一切 schema 以 [docs/schema_contract.md](docs/schema_contract.md)（v1.1）为唯一权威**；目录现状登记见 [docs/data_catalog.md](docs/data_catalog.md)。
 
-> 数据仅在本机维护（parquet/db/csv 不入 git）；工程化基线快照备份于 `D:/My project/cta_research_archive_20261201/pre_engineering`（只读）。
+> 数据仅在本机维护（parquet/db/csv 不入 git）；工程化基线快照备份于 `D:/My project/cta_research/_backup_extend_20261201/pre_engineering_archive_20261201`（仓内隔离区，只读）。
 
 ## 目录总览（详情与逐目录结论见 [docs/data_catalog.md](docs/data_catalog.md)）
 
@@ -77,7 +77,7 @@ DQ_SUBDIRS=futures/continuous,futures/weekly pytest tests/test_data_quality.py  
 
 | 资产 | 位置 | 说明 |
 |---|---|---|
-| 工程化前全量快照 | `D:/My project/cta_research_archive_20261201/pre_engineering`（仓外，只读） | 一切回滚与逐字节比对的基线 |
+| 工程化前全量快照 | `D:/My project/cta_research/_backup_extend_20261201/pre_engineering_archive_20261201`（仓内隔离区，只读） | 一切回滚与逐字节比对的基线 |
 | 过程备份/隔离区（仓内，不入 git） | `_backup_extend_20261201/`、`futures/_backup_20261201/`、`futures/_backup_weekly_20261201/`、`futures/_fix_cn_columns_20261201/`、`futures/_QUARANTINE_fake_2h_20261201/` | QUARANTINE 内 36 个 `*_2h.parquet` 为**已证伪造数据**，严禁使用 |
 | 期货迁移台账 | `reports/migration_futures_20261201.csv`（253 条，追加式） | 一轮 schema 统一 + 二轮 5a 修复（64 文件 1,731 行） |
 | 股票迁移台账 | `reports/migration_equity_20261201.csv`（19,815 条） | 1,349 文件契约 12 列统一；open_interest 全零删除有据 |

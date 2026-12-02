@@ -203,7 +203,7 @@
 | `reports/` | 校验报告 `validation_*.txt`、迁移台账 `migration_*.csv`、schema 修复报告 md、`history/` 归档 | 台账必须入库（.gitignore 白名单） |
 | `logs/` | 2026-03 旧版 data_check 日志 4 份 | 历史留痕，新的校验输出在 reports/ |
 | `futures_research.db` | 见 §3.9 | — |
-| 备份区（仓外） | `D:/My project/cta_research_archive_20261201/pre_engineering` 工程化前全量只读快照 | 回滚基线 |
+| 备份区（仓内隔离区） | `D:/My project/cta_research/_backup_extend_20261201/pre_engineering_archive_20261201` 工程化前全量只读快照 | 回滚基线 |
 
 ---
 
